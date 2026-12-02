@@ -1,7 +1,17 @@
 {
-  "snapshot": "2026-11-24",
+  "snapshot": "2026-12-02",
   "plugin": "nyaasuki_decision",
   "models": {
+    "bison-1": {
+      "openrouter_id": "baseten/bison-1",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.1 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.1,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0
+      }
+    },
     "classify-1": {
       "openrouter_id": "scaledown/classify-1",
       "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.04 / 1000000)",
@@ -72,12 +82,32 @@
         "per_web_search_usd": 0
       }
     },
-    "d1.1": {
-      "openrouter_id": "liquid/d1.1",
+    "d1.2": {
+      "openrouter_id": "liquid/d1.2",
       "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.02 / 1000000)",
       "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
       "list_price": {
         "input_per_million_usd": 0.02,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0
+      }
+    },
+    "d1.2-ultra": {
+      "openrouter_id": "liquid/d1.2-ultra",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.042,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0
+      }
+    },
+    "d1.3-ultra": {
+      "openrouter_id": "liquid/d1.3-ultra",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.042,
         "per_request_usd": 0,
         "per_web_search_usd": 0
       }
@@ -164,22 +194,32 @@
       },
       "note": "Web search is billed per search; only by_upstream_cost covers it."
     },
-    "heygen-decision-1": {
-      "openrouter_id": "heygen/heygen-decision-1",
-      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.07 / 1000000)",
+    "groundhog-1": {
+      "openrouter_id": "baseten/groundhog-1",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.035 / 1000000)",
       "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
       "list_price": {
-        "input_per_million_usd": 0.07,
+        "input_per_million_usd": 0.035,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0
+      }
+    },
+    "heygen-decision-1": {
+      "openrouter_id": "heygen/heygen-decision-1",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.14 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.14,
         "per_request_usd": 0,
         "per_web_search_usd": 0
       }
     },
     "heygen-decision-1-turbo": {
       "openrouter_id": "heygen/heygen-decision-1-turbo",
-      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.042000000003 / 1000000)",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.09 / 1000000)",
       "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
       "list_price": {
-        "input_per_million_usd": 0.042000000003,
+        "input_per_million_usd": 0.09,
         "per_request_usd": 0,
         "per_web_search_usd": 0
       }
@@ -234,6 +274,16 @@
         "per_web_search_usd": 0
       }
     },
+    "lingdt-decision-fast-1.0:free": {
+      "openrouter_id": "antdigital/lingdt-decision-fast-1.0:free",
+      "by_input_tokens": "tier(\"base\", 0)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0
+      }
+    },
     "mammoth-1": {
       "openrouter_id": "baseten/mammoth-1",
       "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.1 / 1000000)",
@@ -246,6 +296,16 @@
     },
     "microsoft-decision-1": {
       "openrouter_id": "microsoft/microsoft-decision-1",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.042,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0
+      }
+    },
+    "microsoft-decision-1.1": {
+      "openrouter_id": "microsoft/microsoft-decision-1.1",
       "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)",
       "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
       "list_price": {

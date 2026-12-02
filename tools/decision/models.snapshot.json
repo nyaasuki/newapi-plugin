@@ -1,8 +1,23 @@
 {
-  "snapshot": "2026-11-16",
+  "snapshot": "2026-12-02",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "endpoint": "/api/alpha/decisions",
   "models": [
+    {
+      "id": "baseten/bison-1",
+      "name": "Baseten: Bison 1",
+      "canonical_slug": "baseten/bison-1-20261120",
+      "context": 135168,
+      "prompt": "0.0000001",
+      "request": "0",
+      "webSearch": "0",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "expiration_date": null,
+      "gateway_model": "bison-1"
+    },
     {
       "id": "scaledown/classify-1",
       "name": "ScaleDown: Classify-1",
@@ -39,7 +54,7 @@
       "name": "Cloudflare: Clef Flash",
       "canonical_slug": "cloudflare/clef-flash",
       "context": 24576,
-      "prompt": "0.000000019",
+      "prompt": "0.000000038",
       "request": "0",
       "webSearch": "0",
       "input_modalities": [
@@ -100,7 +115,7 @@
       "id": "~liquid/d1-ultra-latest",
       "name": "LiquidAI: d1-ultra Latest",
       "canonical_slug": "~liquid/d1-ultra-latest",
-      "context": 32768,
+      "context": 65536,
       "prompt": "0.000000042",
       "request": "0",
       "webSearch": "0",
@@ -112,9 +127,9 @@
       "gateway_model": "d1-ultra-latest"
     },
     {
-      "id": "liquid/d1.1",
-      "name": "LiquidAI: d1.1",
-      "canonical_slug": "liquid/d1.1-20261027",
+      "id": "liquid/d1.2",
+      "name": "LiquidAI: d1.2",
+      "canonical_slug": "liquid/d1.2-20261116",
       "context": 65536,
       "prompt": "0.00000002",
       "request": "0",
@@ -124,7 +139,37 @@
         "image"
       ],
       "expiration_date": null,
-      "gateway_model": "d1.1"
+      "gateway_model": "d1.2"
+    },
+    {
+      "id": "liquid/d1.2-ultra",
+      "name": "LiquidAI: d1.2-ultra",
+      "canonical_slug": "liquid/d1.2-ultra-20261116",
+      "context": 65536,
+      "prompt": "0.000000042",
+      "request": "0",
+      "webSearch": "0",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "expiration_date": null,
+      "gateway_model": "d1.2-ultra"
+    },
+    {
+      "id": "liquid/d1.3-ultra",
+      "name": "LiquidAI: d1.3-ultra",
+      "canonical_slug": "liquid/d1.3-ultra-20261130",
+      "context": 65536,
+      "prompt": "0.000000042",
+      "request": "0",
+      "webSearch": "0",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "expiration_date": null,
+      "gateway_model": "d1.3-ultra"
     },
     {
       "id": "parallel/decisions-fast",
@@ -247,11 +292,11 @@
       "gateway_model": "gpt-6-luna-decisions"
     },
     {
-      "id": "heygen/heygen-decision-1",
-      "name": "HeyGen: HeyGen Decision",
-      "canonical_slug": "heygen/heygen-decision-1-20261112",
-      "context": 131072,
-      "prompt": "0.00000014",
+      "id": "baseten/groundhog-1",
+      "name": "Baseten: Groundhog 1",
+      "canonical_slug": "baseten/groundhog-1-20261120",
+      "context": 16384,
+      "prompt": "0.000000035",
       "request": "0",
       "webSearch": "0",
       "input_modalities": [
@@ -259,11 +304,28 @@
         "image"
       ],
       "expiration_date": null,
+      "gateway_model": "groundhog-1"
+    },
+    {
+      "id": "heygen/heygen-decision-1",
+      "name": "HeyGen: HeyGen Decision 1",
+      "canonical_slug": "heygen/heygen-decision-1-20261112",
+      "context": 262144,
+      "prompt": "0.00000014",
+      "request": "0",
+      "webSearch": "0",
+      "input_modalities": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "expiration_date": null,
       "gateway_model": "heygen-decision-1"
     },
     {
       "id": "heygen/heygen-decision-1-turbo",
-      "name": "HeyGen: HeyGen Decision Turbo",
+      "name": "HeyGen: HeyGen Decision 1 Turbo",
       "canonical_slug": "heygen/heygen-decision-1-turbo-20261112",
       "context": 262144,
       "prompt": "0.00000009",
@@ -271,7 +333,9 @@
       "webSearch": "0",
       "input_modalities": [
         "text",
-        "image"
+        "image",
+        "video",
+        "audio"
       ],
       "expiration_date": null,
       "gateway_model": "heygen-decision-1-turbo"
@@ -351,6 +415,20 @@
       "gateway_model": "kev-4b"
     },
     {
+      "id": "antdigital/lingdt-decision-fast-1.0:free",
+      "name": "Ant Digital: LingDT Decision Fast 1.0 (free)",
+      "canonical_slug": "antdigital/lingdt-decision-fast-1.0-20261126",
+      "context": 32768,
+      "prompt": "0",
+      "request": "0",
+      "webSearch": "0",
+      "input_modalities": [
+        "text"
+      ],
+      "expiration_date": null,
+      "gateway_model": "lingdt-decision-fast-1.0:free"
+    },
+    {
       "id": "baseten/mammoth-1",
       "name": "Baseten: Mammoth 1",
       "canonical_slug": "baseten/mammoth-1-20261021",
@@ -378,6 +456,21 @@
       ],
       "expiration_date": null,
       "gateway_model": "microsoft-decision-1"
+    },
+    {
+      "id": "microsoft/microsoft-decision-1.1",
+      "name": "Microsoft: Microsoft-Decision-1.1",
+      "canonical_slug": "microsoft/microsoft-decision-1.1-20261117",
+      "context": 32768,
+      "prompt": "0.000000042",
+      "request": "0",
+      "webSearch": "0",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "expiration_date": null,
+      "gateway_model": "microsoft-decision-1.1"
     },
     {
       "id": "~perplexity/pplx-decider-flash-latest",
@@ -590,13 +683,6 @@
       "endpoints": [
         "/api/alpha/extractions"
       ]
-    },
-    {
-      "id": "liquid/d1",
-      "endpoints": [
-        "/api/alpha/decisions"
-      ],
-      "retired": "OpenRouter retires it on 2026-11-20; use d1.1"
     }
   ]
 }

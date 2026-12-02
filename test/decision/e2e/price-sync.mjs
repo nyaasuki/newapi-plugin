@@ -200,10 +200,10 @@ async function main() {
     check("after applying, no model differs from the feed", MODELS.every((m) => !data.differences[m]), Object.keys(data.differences));
 
     const token = await a.issueToken("price-sync");
-    let reply = await a.decide(token, { model: "d1.1", state: "The package arrived crushed. ".repeat(1500), questions: { refund: { type: "noul" } } });
-    let log = await a.lastLog("d1.1");
-    const d11 = Math.round((reply.body.usage.input_tokens * 0.02 * QUOTA_PER_USD) / 1e6);
-    check("d1.1 is charged at the synced price (" + reply.body.usage.input_tokens + " tokens -> quota " + d11 + ")", reply.status === 200 && log && Math.abs(log.quota - d11) <= 1, log && log.quota);
+    let reply = await a.decide(token, { model: "d1.2", state: "The package arrived crushed. ".repeat(1500), questions: { refund: { type: "noul" } } });
+    let log = await a.lastLog("d1.2");
+    const d12 = Math.round((reply.body.usage.input_tokens * 0.02 * QUOTA_PER_USD) / 1e6);
+    check("d1.2 is charged at the synced price (" + reply.body.usage.input_tokens + " tokens -> quota " + d12 + ")", reply.status === 200 && log && Math.abs(log.quota - d12) <= 1, log && log.quota);
     reply = await a.decide(token, { model: "decisions-fast", state: "hello", questions: { q: { type: "noul" } } });
     log = await a.lastLog("decisions-fast");
     check("decisions-fast is charged its synced 0.001 USD request fee (quota 500)", reply.status === 200 && log && log.quota === 500, log && log.quota);
