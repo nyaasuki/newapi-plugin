@@ -129,7 +129,7 @@ class Gateway {
 }
 
 const PRICED = {
-  "d1.1": suggested["d1.1"].by_input_tokens,
+  "d1.2": suggested["d1.2"].by_input_tokens,
   "jev-1.14": suggested["jev-1.14"].by_input_tokens,
   "jev-latest": suggested["jev-latest"].by_input_tokens,
   "pplx-decider-v1.3:free": suggested["pplx-decider-v1.3:free"].by_input_tokens,
@@ -137,8 +137,8 @@ const PRICED = {
   "clef": suggested["clef"].by_upstream_cost,
 };
 
-const D11_REQUEST = {
-  model: "d1.1",
+const D12_REQUEST = {
+  model: "d1.2",
   state: { zeta: "first member", alpha: "second member", ticket: "My checkout page is blank after I click Pay." },
   questions: {
     team: { type: "choice", instructions: "Which team owns this?", criteria: { payments: "Checkout issues", frontend: "Rendering", account: null } },
@@ -150,22 +150,22 @@ const D11_REQUEST = {
 async function testGatewayA(a, token, requests) {
   console.log("\n== Gateway A: Task Plugin (61) channel -> mock OpenRouter");
   let before = requests.length;
-  let reply = await a.decide(token, D11_REQUEST);
-  check("d1.1 returns 200", reply.status === 200, reply.body);
+  let reply = await a.decide(token, D12_REQUEST);
+  check("d1.2 returns 200", reply.status === 200, reply.body);
   check(
-    "liquid/d1.1 returns choice, noul and score answers",
+    "liquid/d1.2 returns choice, noul and score answers",
     reply.body.answers && reply.body.answers.team.type === "choice" && reply.body.answers.is_bug.type === "noul" && reply.body.answers.urgency.type === "score",
     reply.body,
   );
-  check("d1.1 reply carries upstream usage and id", reply.body.usage && Number.isInteger(reply.body.usage.input_tokens) && reply.body.id, reply.body);
-  check("d1.1 reply names the model d1.1", reply.body.model === "d1.1", reply.body.model);
+  check("d1.2 reply carries upstream usage and id", reply.body.usage && Number.isInteger(reply.body.usage.input_tokens) && reply.body.id, reply.body);
+  check("d1.2 reply names the model d1.2", reply.body.model === "d1.2", reply.body.model);
   const sent = requests[before];
-  const prefixed = await a.decide(token, D11_REQUEST, "/nyaasuki_decision/v1/systemone");
+  const prefixed = await a.decide(token, D12_REQUEST, "/nyaasuki_decision/v1/systemone");
   check("the key-prefixed /nyaasuki_decision/v1/systemone answers the same way", prefixed.status === 200 && prefixed.body.answers && prefixed.body.answers.team.type === "choice", prefixed.body);
   // New API answers unknown paths with its web page, so the old path returns
   // HTML; what matters is that it no longer reaches the plugin.
   const beforeOld = requests.length;
-  const oldPath = await a.decide(token, D11_REQUEST, "/decision/v1/systemone");
+  const oldPath = await a.decide(token, D12_REQUEST, "/decision/v1/systemone");
   check(
     "the old /decision/v1/systemone path no longer reaches the plugin",
     !(oldPath.body && oldPath.body.answers) && requests.length === beforeOld,
@@ -174,15 +174,15 @@ async function testGatewayA(a, token, requests) {
   check("upstream receives POST /api/alpha/decisions", sent && sent.url === "/api/alpha/decisions", sent && sent.url);
   check("upstream receives the channel's OpenRouter key", sent && sent.headers.authorization === "Bearer " + MOCK_KEY);
   check(
-    "upstream body carries the OpenRouter ID liquid/d1.1 and the client's state and questions",
-    sent && sent.body.model === "liquid/d1.1" && JSON.stringify(sent.body.questions) === JSON.stringify(D11_REQUEST.questions),
+    "upstream body carries the OpenRouter ID liquid/d1.2 and the client's state and questions",
+    sent && sent.body.model === "liquid/d1.2" && JSON.stringify(sent.body.questions) === JSON.stringify(D12_REQUEST.questions),
     sent && sent.body,
   );
   check("upstream body keeps state member order", sent && sent.raw.indexOf('"zeta"') < sent.raw.indexOf('"alpha"'), sent && sent.raw);
-  const d11Tokens = reply.body.usage.input_tokens;
-  let log = await a.lastLog("d1.1");
-  const d11Expected = Math.round(d11Tokens * 0.02 * QUOTA_PER_USD / 1e6);
-  check("d1.1 settles on reported input tokens (" + d11Tokens + " tokens -> quota " + d11Expected + ")", log && Math.abs(log.quota - d11Expected) <= 1, log && log.quota);
+  const d12Tokens = reply.body.usage.input_tokens;
+  let log = await a.lastLog("d1.2");
+  const d12Expected = Math.round(d12Tokens * 0.02 * QUOTA_PER_USD / 1e6);
+  check("d1.2 settles on reported input tokens (" + d12Tokens + " tokens -> quota " + d12Expected + ")", log && Math.abs(log.quota - d12Expected) <= 1, log && log.quota);
 
   before = requests.length;
   reply = await a.decide(token, {
@@ -233,8 +233,11 @@ async function testGatewayA(a, token, requests) {
   reply = await a.decide(token, { model: "clairic", state: "hello", questions: { q: { type: "noul" } } });
   check("Extractions-only clairic is rejected with 400", reply.status === 400, reply.body);
   note("error body: " + reply.text);
-  reply = await a.decide(token, { model: "liquid/d1.1", state: "hello", questions: { q: { type: "noul" } } });
-  check("the full OpenRouter ID liquid/d1.1 is not a New API model name (400)", reply.status === 400, reply.body);
+  reply = await a.decide(token, { model: "liquid/d1.2", state: "hello", questions: { q: { type: "noul" } } });
+  check("the full OpenRouter ID liquid/d1.2 is not a New API model name (400)", reply.status === 400, reply.body);
+  note("error body: " + reply.text);
+  reply = await a.decide(token, { model: "d1.1", state: "hello", questions: { q: { type: "noul" } } });
+  check("the removed d1.1 (liquid/d1.1) is rejected with 400", reply.status === 400, reply.body);
   note("error body: " + reply.text);
   if (!plugin.meta.models.includes("d1")) {
     reply = await a.decide(token, { model: "d1", state: "hello", questions: { q: { type: "noul" } } });
@@ -251,26 +254,26 @@ async function testGatewayA(a, token, requests) {
   check("a whitelisted model without a price is refused before OpenRouter", reply.status >= 400 && requests.length === before, reply.body);
   note("status " + reply.status + " error body: " + reply.text);
 
-  reply = await a.decide(token, { model: "d1.1", state: "hi", questions: { q: { type: "noul" } }, temperature: 0 });
+  reply = await a.decide(token, { model: "d1.2", state: "hi", questions: { q: { type: "noul" } }, temperature: 0 });
   check("an unknown top-level field is rejected with 400", reply.status === 400, reply.body);
   note("error body: " + reply.text);
-  reply = await a.decide(token, { model: "d1.1", state: "hi", questions: {} });
+  reply = await a.decide(token, { model: "d1.2", state: "hi", questions: {} });
   check("empty questions are rejected with 400", reply.status === 400, reply.body);
   note("error body: " + reply.text);
 
-  reply = await a.decide(token, { model: "d1.1", state: "hi", questions: { b: { type: "box", instructions: "the mug" } } });
-  check("a box question on d1.1 returns OpenRouter's 400", reply.status === 400 && reply.body.error && /Box/.test(reply.body.error.message), reply.body);
+  reply = await a.decide(token, { model: "d1.2", state: "hi", questions: { b: { type: "box", instructions: "the mug" } } });
+  check("a box question on d1.2 returns OpenRouter's 400", reply.status === 400 && reply.body.error && /Box/.test(reply.body.error.message), reply.body);
   note("error body: " + reply.text);
   for (const [state, status] of [
     ["__insufficient_credits__", 402],
     ["__rate_limited__", 429],
     ["__provider_error__", 502],
   ]) {
-    reply = await a.decide(token, { model: "d1.1", state, questions: { q: { type: "noul" } } });
+    reply = await a.decide(token, { model: "d1.2", state, questions: { q: { type: "noul" } } });
     check("an upstream " + status + " reaches the client with status " + reply.status, reply.status === status && reply.body.error, reply.body);
     note("error body: " + reply.text);
   }
-  reply = await a.decide(token, { model: "d1.1", state: "__terms_of_service__", questions: { q: { type: "noul" } } });
+  reply = await a.decide(token, { model: "d1.2", state: "__terms_of_service__", questions: { q: { type: "noul" } } });
   check(
     "an upstream 403 reaches the client as only its error object, without OpenRouter's user_id",
     reply.status === 403 && reply.body.error && /Terms Of Service/.test(reply.body.error.message) && Object.keys(reply.body).join() === "error" && !reply.text.includes(MOCK_USER_ID),
@@ -281,11 +284,11 @@ async function testGatewayA(a, token, requests) {
 
 async function testGatewayB(b, token) {
   console.log("\n== Gateway B: New API (60) channel -> gateway A");
-  let reply = await b.decide(token, D11_REQUEST);
-  check("d1.1 through a New API (60) upstream returns 200 with answers", reply.status === 200 && reply.body.answers && reply.body.answers.team.type === "choice", reply.body);
-  const log = await b.lastLog("d1.1");
+  let reply = await b.decide(token, D12_REQUEST);
+  check("d1.2 through a New API (60) upstream returns 200 with answers", reply.status === 200 && reply.body.answers && reply.body.answers.team.type === "choice", reply.body);
+  const log = await b.lastLog("d1.2");
   check("gateway B settles on the usage gateway A returns", log && log.quota >= 0 && reply.body.usage, log);
-  reply = await b.decide(token, { model: "d1.1", state: "hi", questions: { b: { type: "box", instructions: "the mug" } } });
+  reply = await b.decide(token, { model: "d1.2", state: "hi", questions: { b: { type: "box", instructions: "the mug" } } });
   check("an OpenRouter 400 reaches the client through two gateways", reply.status === 400 && reply.body.error, reply.body);
   note("error body: " + reply.text);
 }
@@ -297,7 +300,7 @@ async function testRealUpstream(a, token, mockChannelId) {
   const channels = await a.must("GET", "/api/channel/?p=1&page_size=100");
   const real = (channels.data.items || channels.data).find((c) => c.name === "openrouter-real");
   check("an empty channel address takes the plugin default https://openrouter.ai", real && real.base_url === "https://openrouter.ai", real && real.base_url);
-  const reply = await a.decide(token, D11_REQUEST);
+  const reply = await a.decide(token, D12_REQUEST);
   check("OpenRouter's own 401 for the dummy key reaches the client", reply.status === 401 && reply.body.error, reply.body);
   note("status " + reply.status + " error body: " + reply.text);
 }
