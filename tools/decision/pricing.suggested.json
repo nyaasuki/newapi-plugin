@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-02",
+  "snapshot": "2026-12-04",
   "plugin": "nyaasuki_decision",
   "models": {
     "bison-1": {
@@ -190,9 +190,8 @@
       "list_price": {
         "input_per_million_usd": 0.1,
         "per_request_usd": 0,
-        "per_web_search_usd": 0.01
-      },
-      "note": "Web search is billed per search; only by_upstream_cost covers it."
+        "per_web_search_usd": 0
+      }
     },
     "groundhog-1": {
       "openrouter_id": "baseten/groundhog-1",

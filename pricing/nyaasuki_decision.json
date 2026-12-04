@@ -2,7 +2,7 @@
   "success": true,
   "message": "",
   "plugin": "nyaasuki_decision",
-  "snapshot": "2026-12-02",
+  "snapshot": "2026-12-04",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "data": {
     "billing_mode": {
@@ -71,7 +71,7 @@
       "drex-v2.0": "tier(\"base\", u(\"input_tokens\") * 0.06 / 1000000)",
       "elephant-1": "tier(\"base\", u(\"input_tokens\") * 0.035 / 1000000)",
       "gemini-decision-1": "tier(\"base\", u(\"upstream_cost\"))",
-      "gpt-6-luna-decisions": "tier(\"base\", u(\"upstream_cost\"))",
+      "gpt-6-luna-decisions": "tier(\"base\", u(\"input_tokens\") * 0.1 / 1000000)",
       "groundhog-1": "tier(\"base\", u(\"input_tokens\") * 0.035 / 1000000)",
       "heygen-decision-1": "tier(\"base\", u(\"input_tokens\") * 0.14 / 1000000)",
       "heygen-decision-1-turbo": "tier(\"base\", u(\"input_tokens\") * 0.09 / 1000000)",
