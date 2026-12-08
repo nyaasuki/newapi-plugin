@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-04",
+  "snapshot": "2026-12-08",
   "plugin": "nyaasuki_decision",
   "models": {
     "bison-1": {
@@ -323,6 +323,16 @@
         "per_web_search_usd": 0
       }
     },
+    "pplx-decider-flash-latest:free": {
+      "openrouter_id": "~perplexity/pplx-decider-flash-latest:free",
+      "by_input_tokens": "tier(\"base\", 0)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0
+      }
+    },
     "pplx-decider-flash-v1.2": {
       "openrouter_id": "perplexity/pplx-decider-flash-v1.2",
       "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.01 / 1000000)",
@@ -349,6 +359,16 @@
       "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
       "list_price": {
         "input_per_million_usd": 0.02,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0
+      }
+    },
+    "pplx-decider-latest:free": {
+      "openrouter_id": "~perplexity/pplx-decider-latest:free",
+      "by_input_tokens": "tier(\"base\", 0)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0,
         "per_request_usd": 0,
         "per_web_search_usd": 0
       }

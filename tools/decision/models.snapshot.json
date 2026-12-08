@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-02",
+  "snapshot": "2026-12-08",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "endpoint": "/api/alpha/decisions",
   "models": [
@@ -153,7 +153,7 @@
         "text",
         "image"
       ],
-      "expiration_date": null,
+      "expiration_date": "2026-12-11",
       "gateway_model": "d1.2-ultra"
     },
     {
@@ -283,7 +283,7 @@
       "context": 1050000,
       "prompt": "0.0000001",
       "request": "0",
-      "webSearch": "0.01",
+      "webSearch": "0",
       "input_modalities": [
         "text",
         "image"
@@ -488,6 +488,21 @@
       "gateway_model": "pplx-decider-flash-latest"
     },
     {
+      "id": "~perplexity/pplx-decider-flash-latest:free",
+      "name": "Perplexity: Decider Flash Latest (free)",
+      "canonical_slug": "~perplexity/pplx-decider-flash-latest:free",
+      "context": 262144,
+      "prompt": "0",
+      "request": "0",
+      "webSearch": "0",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "expiration_date": null,
+      "gateway_model": "pplx-decider-flash-latest:free"
+    },
+    {
       "id": "perplexity/pplx-decider-flash-v1.2",
       "name": "Perplexity: Decider Flash V1.2",
       "canonical_slug": "perplexity/pplx-decider-flash-v1.2-20261016",
@@ -531,6 +546,21 @@
       ],
       "expiration_date": null,
       "gateway_model": "pplx-decider-latest"
+    },
+    {
+      "id": "~perplexity/pplx-decider-latest:free",
+      "name": "Perplexity: Decider Latest (free)",
+      "canonical_slug": "~perplexity/pplx-decider-latest:free",
+      "context": 262144,
+      "prompt": "0",
+      "request": "0",
+      "webSearch": "0",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "expiration_date": null,
+      "gateway_model": "pplx-decider-latest:free"
     },
     {
       "id": "perplexity/pplx-decider-v1.2",
