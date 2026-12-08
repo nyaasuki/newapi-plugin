@@ -22,7 +22,7 @@ Answers typed questions about text, data or media with any decision model on Ope
 | `POST /nyaasuki_decision/v1/systemone` | The same, under the plugin key; only this plugin answers it. |
 
 In New API each model is named by its OpenRouter ID without the vendor prefix: clients call `d1.2`, and the gateway shows and bills `d1.2`, while OpenRouter receives `liquid/d1.2`. The reply's `model` field also says `d1.2`.
-The plugin serves 45 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-02:
+The plugin serves 46 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-08:
 
 | New API model | OpenRouter ID |
 | --- | --- |
@@ -43,7 +43,6 @@ The plugin serves 45 of the models that OpenRouter's catalog listed for the Deci
 | `d1-ultra` | `liquid/d1-ultra` |
 | `d1-ultra-latest` | `~liquid/d1-ultra-latest` |
 | `d1.2` | `liquid/d1.2` |
-| `d1.2-ultra` | `liquid/d1.2-ultra` |
 | `d1.3-ultra` | `liquid/d1.3-ultra` |
 | `microsoft-decision-1` | `microsoft/microsoft-decision-1` |
 | `microsoft-decision-1.1` | `microsoft/microsoft-decision-1.1` |
@@ -55,9 +54,11 @@ The plugin serves 45 of the models that OpenRouter's catalog listed for the Deci
 | `gpt-6-luna-decisions` | `openai/gpt-6-luna-decisions` |
 | `decisions-fast` | `parallel/decisions-fast` |
 | `pplx-decider-flash-latest` | `~perplexity/pplx-decider-flash-latest` |
+| `pplx-decider-flash-latest:free` | `~perplexity/pplx-decider-flash-latest:free` |
 | `pplx-decider-flash-v1.2` | `perplexity/pplx-decider-flash-v1.2` |
 | `pplx-decider-flash-v1.3:free` | `perplexity/pplx-decider-flash-v1.3:free` |
 | `pplx-decider-latest` | `~perplexity/pplx-decider-latest` |
+| `pplx-decider-latest:free` | `~perplexity/pplx-decider-latest:free` |
 | `pplx-decider-v1.2` | `perplexity/pplx-decider-v1.2` |
 | `pplx-decider-v1.3:free` | `perplexity/pplx-decider-v1.3:free` |
 | `span-01` | `respan/span-01` |
@@ -76,6 +77,8 @@ The plugin serves 45 of the models that OpenRouter's catalog listed for the Deci
 
 OpenRouter retired `liquid/d1` on 2026-11-20 and has since removed `liquid/d1.1` from the Decisions catalog. If you use `d1` or `d1.1`, replace it with `d1.2` in the channel model list and in client requests. If you use upstream price sync, import and apply the `d1.2` price.
 
+OpenRouter retires `liquid/d1.2-ultra` on 2026-12-11, so version 1.2.3 leaves it out. If you use `d1.2-ultra`, replace it with `d1.3-ultra`, which has the same price.
+
 A model outside this list, including a full OpenRouter ID such as `liquid/d1.2`, gets a 400 error from the gateway and never reaches OpenRouter.
 The TypeSafe plugin also serves `POST /v1/systemone`. When both plugins are installed, each request goes to the plugin whose models include its `model`. Both declare `jev-latest`: a call for it goes to whichever channel serves it, so offer `jev-latest` on one of the two channels only, or call this plugin at `/nyaasuki_decision/v1/systemone`. The model-level price of `jev-latest` applies to both plugins; set a provider price for `nyaasuki_decision::jev-latest` to price this plugin's calls separately.
 
@@ -90,12 +93,12 @@ Each model has two price fields: "Input token unit price" and "Price per USD of 
 - Billing by input tokens repeats OpenRouter's list price. For `d1.2` at 0.02 USD per million input tokens the expression is `tier("base", u("input_tokens") * 0.02 / 1000000)`. `decisions-fast` charges 0.001 USD per request: `tier("base", 0.001)`. Free models use `tier("base", 0)`.
 - Billing by OpenRouter cost charges what OpenRouter reports in `usage.cost`, which includes per-request and web search fees: `tier("base", u("upstream_cost"))`. Multiply it for a markup, for example `tier("base", u("upstream_cost") * 1.2)`. On a BYOK OpenRouter key, `usage.cost` holds only OpenRouter's fee.
 
-`gemini-decision-1` and `gpt-6-luna-decisions` charge web searches separately, so bill them by OpenRouter cost.
+`gemini-decision-1` charges web searches separately, so bill it by OpenRouter cost.
 When the request arrives, the gateway reserves quota for the model's full context at list price. When OpenRouter answers, the gateway settles the charge on the usage OpenRouter reports.
 
 ### Price sync
 
-The prices of all 45 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
+The prices of all 46 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
 
 ```text
 https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_decision.json
@@ -105,7 +108,7 @@ https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_d
 2. Set the channel's endpoint to custom and enter the feed address above.
 3. Fetch, select the models to take, and apply.
 
-The feed bills each model by input tokens at OpenRouter's list price, plus the per-request fee where there is one. `gemini-decision-1` and `gpt-6-luna-decisions` are billed at the OpenRouter cost, because only that includes their web searches. Free models cost nothing. The prices are taken as they are; to add a markup, edit them after syncing.
+The feed bills each model by input tokens at OpenRouter's list price, plus the per-request fee where there is one. `gemini-decision-1` is billed at the OpenRouter cost, because only that includes its web searches. Free models cost nothing. The prices are taken as they are; to add a markup, edit them after syncing.
 The feed is rebuilt from OpenRouter's catalog every day, so syncing again picks up OpenRouter's price changes. A model that has left OpenRouter's catalog keeps its last price in the feed while it remains on the plugin's whitelist.
 A gateway that reaches this one through a New API (60) channel can sync from it with the `pricing` endpoint.
 

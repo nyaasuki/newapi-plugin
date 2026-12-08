@@ -50,6 +50,7 @@ const FEED_PATH = join(root, "pricing", PLUGIN_KEY + ".json");
 // stay out of the plugin and the price feed while OpenRouter still lists them.
 const RETIRED = {
   "liquid/d1": "OpenRouter retires it on 2026-11-20; use d1.1",
+  "liquid/d1.2-ultra": "OpenRouter retires it on 2026-12-11; use d1.3-ultra",
 };
 
 function parseArgs(argv) {
