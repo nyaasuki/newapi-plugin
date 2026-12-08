@@ -22,6 +22,7 @@ const CATALOG = {
   "d1-ultra": { id: "liquid/d1-ultra", context: 32768, prompt: 0.000000042, request: 0, webSearch: 0 },
   "d1-ultra-latest": { id: "~liquid/d1-ultra-latest", context: 65536, prompt: 0.000000042, request: 0, webSearch: 0 },
   "d1.2": { id: "liquid/d1.2", context: 65536, prompt: 0.00000002, request: 0, webSearch: 0 },
+  "d1.2-ultra": { id: "liquid/d1.2-ultra", context: 65536, prompt: 0.000000042, request: 0, webSearch: 0 },
   "d1.3-ultra": { id: "liquid/d1.3-ultra", context: 65536, prompt: 0.000000042, request: 0, webSearch: 0 },
   "decisions-fast": { id: "parallel/decisions-fast", context: 32000, prompt: 0, request: 0.001, webSearch: 0 },
   "drex-max": { id: "nace-ai/drex-max", context: 262144, prompt: 0.00000006, request: 0, webSearch: 0 },

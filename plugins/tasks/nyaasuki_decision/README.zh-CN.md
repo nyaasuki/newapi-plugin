@@ -21,7 +21,7 @@ locale: zh-CN
 | `POST /nyaasuki_decision/v1/systemone` | 同上，带插件 key 前缀，只会由本插件处理。 |
 
 在 New API 里，每个模型的名称是去掉厂商前缀的 OpenRouter ID：客户端调用 `d1.2`，网关里显示和计费的也是 `d1.2`，发给 OpenRouter 的是 `liquid/d1.2`。响应里的 `model` 字段同样是 `d1.2`。
-插件支持 OpenRouter 目录在 2026-12-08 列出的、可通过 Decisions API 调用的模型中的 46 个：
+插件支持 OpenRouter 目录在 2026-12-08 列出的、可通过 Decisions API 调用的模型中的 47 个：
 
 | New API 模型 | OpenRouter ID |
 | --- | --- |
@@ -42,6 +42,7 @@ locale: zh-CN
 | `d1-ultra` | `liquid/d1-ultra` |
 | `d1-ultra-latest` | `~liquid/d1-ultra-latest` |
 | `d1.2` | `liquid/d1.2` |
+| `d1.2-ultra` | `liquid/d1.2-ultra` |
 | `d1.3-ultra` | `liquid/d1.3-ultra` |
 | `microsoft-decision-1` | `microsoft/microsoft-decision-1` |
 | `microsoft-decision-1.1` | `microsoft/microsoft-decision-1.1` |
@@ -76,8 +77,6 @@ locale: zh-CN
 
 OpenRouter 已于 2026-11-20 下架 `liquid/d1`，随后将 `liquid/d1.1` 移出 Decisions 目录。使用 `d1` 或 `d1.1` 的站点，请将渠道模型列表和客户端请求中的模型改为 `d1.2`。使用上游价格同步的站点请导入并应用 `d1.2` 的价格。
 
-OpenRouter 将于 2026-12-11 下架 `liquid/d1.2-ultra`，因此 1.2.3 不再收录。使用 `d1.2-ultra` 的站点请改用价格相同的 `d1.3-ultra`。
-
 不在列表里的模型由网关直接返回 400 错误，不会发到 OpenRouter；直接传完整的 OpenRouter ID（例如 `liquid/d1.2`）也会被拒绝。
 TypeSafe 插件也提供 `POST /v1/systemone`。两个插件都安装时，每个请求按 `model` 交给声明了该模型的插件。两者都声明了 `jev-latest`：调用它时由提供该模型的渠道决定走哪个插件，所以 `jev-latest` 只在其中一个渠道上开放，或者用 `/nyaasuki_decision/v1/systemone` 调用本插件。`jev-latest` 的模型级价格对两个插件都生效；要给本插件单独定价，请为 `nyaasuki_decision::jev-latest` 设置渠道插件价格。
 
@@ -97,7 +96,7 @@ TypeSafe 插件也提供 `POST /v1/systemone`。两个插件都安装时，每�
 
 ### 价格同步
 
-46 个模型的价格可以用 New API 的上游价格同步导入，不必逐个填写。本仓库按 OpenRouter 官方目录生成了一份价格源，格式与 New API 的 `/api/ratio_config` 相同：
+47 个模型的价格可以用 New API 的上游价格同步导入，不必逐个填写。本仓库按 OpenRouter 官方目录生成了一份价格源，格式与 New API 的 `/api/ratio_config` 相同：
 
 ```text
 https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_decision.json
