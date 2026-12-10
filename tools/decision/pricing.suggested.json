@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-09",
+  "snapshot": "2026-12-10",
   "plugin": "nyaasuki_decision",
   "models": {
     "bison-1": {
@@ -88,16 +88,6 @@
       "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
       "list_price": {
         "input_per_million_usd": 0.02,
-        "per_request_usd": 0,
-        "per_web_search_usd": 0
-      }
-    },
-    "d1.2-ultra": {
-      "openrouter_id": "liquid/d1.2-ultra",
-      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)",
-      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
-      "list_price": {
-        "input_per_million_usd": 0.042,
         "per_request_usd": 0,
         "per_web_search_usd": 0
       }

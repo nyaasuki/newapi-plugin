@@ -22,7 +22,7 @@ Answers typed questions about text, data or media with any decision model on Ope
 | `POST /nyaasuki_decision/v1/systemone` | The same, under the plugin key; only this plugin answers it. |
 
 In New API each model is named by its OpenRouter ID without the vendor prefix: clients call `d1.2`, and the gateway shows and bills `d1.2`, while OpenRouter receives `liquid/d1.2`. The reply's `model` field also says `d1.2`.
-The plugin serves 47 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-08:
+The plugin serves 46 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-10:
 
 | New API model | OpenRouter ID |
 | --- | --- |
@@ -43,7 +43,6 @@ The plugin serves 47 of the models that OpenRouter's catalog listed for the Deci
 | `d1-ultra` | `liquid/d1-ultra` |
 | `d1-ultra-latest` | `~liquid/d1-ultra-latest` |
 | `d1.2` | `liquid/d1.2` |
-| `d1.2-ultra` | `liquid/d1.2-ultra` |
 | `d1.3-ultra` | `liquid/d1.3-ultra` |
 | `microsoft-decision-1` | `microsoft/microsoft-decision-1` |
 | `microsoft-decision-1.1` | `microsoft/microsoft-decision-1.1` |
@@ -74,7 +73,7 @@ The plugin serves 47 of the models that OpenRouter's catalog listed for the Deci
 | `solar-decide` | `upstage/solar-decide` |
 | `solar-decide-flash` | `upstage/solar-decide-flash` |
 
-`cloudflare/clairic` is in the catalog but serves only the Extractions API, so the plugin leaves it out.
+`cloudflare/clairic` is in the catalog but serves only the Extractions API, so the plugin leaves it out. `liquid/d1.2-ultra` is left out because OpenRouter retires it on 2026-12-11; use `d1.3-ultra`. Version 1.2.3 still lists `d1.2-ultra`. OpenRouter lists `nace-ai/drex-v1.5` and `nace-ai/drex-v2.0` as expiring on 2026-12-15.
 
 OpenRouter retired `liquid/d1` on 2026-11-20 and has since removed `liquid/d1.1` from the Decisions catalog. If you use `d1` or `d1.1`, replace it with `d1.2` in the channel model list and in client requests. If you use upstream price sync, import and apply the `d1.2` price.
 
@@ -97,7 +96,7 @@ When the request arrives, the gateway reserves quota for the model's full contex
 
 ### Price sync
 
-The prices of all 47 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
+The prices of all 46 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
 
 ```text
 https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_decision.json

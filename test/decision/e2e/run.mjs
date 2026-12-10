@@ -244,6 +244,11 @@ async function testGatewayA(a, token, requests) {
     check("the retired d1 (liquid/d1) is rejected with 400", reply.status === 400, reply.body);
     note("error body: " + reply.text);
   }
+  if (!plugin.meta.models.includes("d1.2-ultra")) {
+    reply = await a.decide(token, { model: "d1.2-ultra", state: "hello", questions: { q: { type: "noul" } } });
+    check("the retired d1.2-ultra (liquid/d1.2-ultra) is rejected with 400", reply.status === 400, reply.body);
+    note("error body: " + reply.text);
+  }
   reply = await a.decide(token, { model: "openai/gpt-4o", state: "hello", questions: { q: { type: "noul" } } });
   check("a model not on the whitelist is rejected with 400", reply.status === 400, reply.body);
   note("error body: " + reply.text);
