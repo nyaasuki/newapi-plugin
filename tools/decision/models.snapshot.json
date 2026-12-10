@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-08",
+  "snapshot": "2026-12-10",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "endpoint": "/api/alpha/decisions",
   "models": [
@@ -39,7 +39,7 @@
       "name": "Cloudflare: Clef",
       "canonical_slug": "cloudflare/clef",
       "context": 65537,
-      "prompt": "0.000000192",
+      "prompt": "0.00000024",
       "request": "0",
       "webSearch": "0",
       "input_modalities": [
@@ -142,21 +142,6 @@
       "gateway_model": "d1.2"
     },
     {
-      "id": "liquid/d1.2-ultra",
-      "name": "LiquidAI: d1.2-ultra",
-      "canonical_slug": "liquid/d1.2-ultra-20261116",
-      "context": 65536,
-      "prompt": "0.000000042",
-      "request": "0",
-      "webSearch": "0",
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "expiration_date": "2026-12-11",
-      "gateway_model": "d1.2-ultra"
-    },
-    {
       "id": "liquid/d1.3-ultra",
       "name": "LiquidAI: d1.3-ultra",
       "canonical_slug": "liquid/d1.3-ultra-20261130",
@@ -226,7 +211,7 @@
       "input_modalities": [
         "text"
       ],
-      "expiration_date": null,
+      "expiration_date": "2026-12-15",
       "gateway_model": "drex-v1.5"
     },
     {
@@ -240,7 +225,7 @@
       "input_modalities": [
         "text"
       ],
-      "expiration_date": null,
+      "expiration_date": "2026-12-15",
       "gateway_model": "drex-v2.0"
     },
     {
@@ -490,7 +475,7 @@
     {
       "id": "~perplexity/pplx-decider-flash-latest:free",
       "name": "Perplexity: Decider Flash Latest (free)",
-      "canonical_slug": "~perplexity/pplx-decider-flash-latest:free",
+      "canonical_slug": "~perplexity/pplx-decider-flash-latest",
       "context": 262144,
       "prompt": "0",
       "request": "0",
@@ -550,7 +535,7 @@
     {
       "id": "~perplexity/pplx-decider-latest:free",
       "name": "Perplexity: Decider Latest (free)",
-      "canonical_slug": "~perplexity/pplx-decider-latest:free",
+      "canonical_slug": "~perplexity/pplx-decider-latest",
       "context": 262144,
       "prompt": "0",
       "request": "0",
@@ -708,6 +693,14 @@
     }
   ],
   "excluded": [
+    {
+      "id": "liquid/d1.2-ultra",
+      "endpoints": [
+        "/api/alpha/decisions",
+        "/api/alpha/extractions"
+      ],
+      "retired": "OpenRouter retires it on 2026-12-11"
+    },
     {
       "id": "cloudflare/clairic",
       "endpoints": [
