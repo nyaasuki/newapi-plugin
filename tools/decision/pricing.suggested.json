@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-10",
+  "snapshot": "2026-12-12",
   "plugin": "nyaasuki_decision",
   "models": {
     "bison-1": {
@@ -24,6 +24,16 @@
     },
     "clef": {
       "openrouter_id": "cloudflare/clef",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.24 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.24,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0
+      }
+    },
+    "clef-2": {
+      "openrouter_id": "cloudflare/clef-2",
       "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.24 / 1000000)",
       "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
       "list_price": {
