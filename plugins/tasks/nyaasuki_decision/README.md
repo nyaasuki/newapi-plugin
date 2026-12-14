@@ -22,7 +22,7 @@ Answers typed questions about text, data or media with any decision model on Ope
 | `POST /nyaasuki_decision/v1/systemone` | The same, under the plugin key; only this plugin answers it. |
 
 In New API each model is named by its OpenRouter ID without the vendor prefix: clients call `d1.2`, and the gateway shows and bills `d1.2`, while OpenRouter receives `liquid/d1.2`. The reply's `model` field also says `d1.2`.
-The plugin serves the 47 models that OpenRouter's catalog listed for the Decisions API on 2026-12-12:
+The plugin serves 45 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-14:
 
 | New API model | OpenRouter ID |
 | --- | --- |
@@ -50,8 +50,6 @@ The plugin serves the 47 models that OpenRouter's catalog listed for the Decisio
 | `reflex` | `morph/reflex` |
 | `drex-max` | `nace-ai/drex-max` |
 | `drex-max-finance` | `nace-ai/drex-max-finance` |
-| `drex-v1.5` | `nace-ai/drex-v1.5` |
-| `drex-v2.0` | `nace-ai/drex-v2.0` |
 | `gpt-6-luna-decisions` | `openai/gpt-6-luna-decisions` |
 | `decisions-fast` | `parallel/decisions-fast` |
 | `pplx-decider-flash-latest` | `~perplexity/pplx-decider-flash-latest` |
@@ -74,7 +72,7 @@ The plugin serves the 47 models that OpenRouter's catalog listed for the Decisio
 | `solar-decide` | `upstage/solar-decide` |
 | `solar-decide-flash` | `upstage/solar-decide-flash` |
 
-`cloudflare/clairic` is in the catalog but serves only the Extractions API, so the plugin leaves it out. OpenRouter retired `liquid/d1.2-ultra` on 2026-12-11, and version 1.2.4 removed it; use `d1.3-ultra`. OpenRouter lists `nace-ai/drex-v1.5` and `nace-ai/drex-v2.0` as expiring on 2026-12-15.
+`cloudflare/clairic` is in the catalog but serves only the Extractions API, so the plugin leaves it out. OpenRouter retired `liquid/d1.2-ultra` on 2026-12-11, and version 1.2.4 removed it; use `d1.3-ultra`. `nace-ai/drex-v1.5` and `nace-ai/drex-v2.0` are left out because OpenRouter retires them on 2026-12-15; version 1.2.5 still lists them. OpenRouter lists `nace-ai/drex-max` and `nace-ai/drex-max-finance` as expiring on 2026-12-19.
 
 OpenRouter retired `liquid/d1` on 2026-11-20 and has since removed `liquid/d1.1` from the Decisions catalog. If you use `d1` or `d1.1`, replace it with `d1.2` in the channel model list and in client requests. If you use upstream price sync, import and apply the `d1.2` price.
 
@@ -97,7 +95,7 @@ When the request arrives, the gateway reserves quota for the model's full contex
 
 ### Price sync
 
-The prices of all 47 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
+The prices of all 45 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
 
 ```text
 https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_decision.json
