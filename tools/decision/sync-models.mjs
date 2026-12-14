@@ -51,6 +51,8 @@ const FEED_PATH = join(root, "pricing", PLUGIN_KEY + ".json");
 const RETIRED = {
   "liquid/d1": "OpenRouter retires it on 2026-11-20; use d1.1",
   "liquid/d1.2-ultra": "OpenRouter retires it on 2026-12-11",
+  "nace-ai/drex-v1.5": "OpenRouter retires it on 2026-12-15",
+  "nace-ai/drex-v2.0": "OpenRouter retires it on 2026-12-15",
 };
 
 function parseArgs(argv) {
