@@ -15,9 +15,9 @@
 //   --from <url|file> catalog source (default: the official catalog JSON)
 //   --date <date>     snapshot date (default: today, UTC)
 //
-// A model belongs on the whitelist when its catalog entry lists the endpoint
-// /api/alpha/decisions. Entries served only by /api/alpha/extractions are left
-// out. `:free` variants and `~` aliases are kept. In New API each model is
+// A model belongs on the whitelist when its catalog entry lists the Decisions
+// endpoint: /api/v1/decisions since 2026-12-15, /api/alpha/decisions before.
+// Entries served only by /api/alpha/extractions are left out. `:free` variants and `~` aliases are kept. In New API each model is
 // named by its OpenRouter ID without the vendor prefix (liquid/d1.1 is d1.1);
 // the plugin sends the full ID to OpenRouter.
 //
@@ -39,7 +39,10 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const DEFAULT_SOURCE = "https://openrouter.ai/api/v1/models?output_modalities=decisions";
-const DECISIONS_ENDPOINT = "/api/alpha/decisions";
+const DECISIONS_ENDPOINT = "/api/v1/decisions";
+// Catalog endpoint names that mean the Decisions API. OpenRouter moved it out
+// of alpha on 2026-12-15; the alpha name is kept for older catalog snapshots.
+const DECISIONS_ENDPOINTS = [DECISIONS_ENDPOINT, "/api/alpha/decisions"];
 const PLUGIN_KEY = "nyaasuki_decision";
 const BEGIN = "// BEGIN GENERATED MODEL CATALOG";
 const END = "// END GENERATED MODEL CATALOG";
@@ -123,7 +126,7 @@ function price(value, field, id) {
 }
 
 function isDecisionModel(entry) {
-  if (Array.isArray(entry.endpoints)) return entry.endpoints.includes(DECISIONS_ENDPOINT);
+  if (Array.isArray(entry.endpoints)) return entry.endpoints.some((endpoint) => DECISIONS_ENDPOINTS.includes(endpoint));
   // Older catalog responses have no endpoints list; fall back to the output
   // modality and say so.
   const outputs = (entry.architecture && entry.architecture.output_modalities) || [];

@@ -1,7 +1,7 @@
 {
-  "snapshot": "2026-12-14",
+  "snapshot": "2026-12-15",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
-  "endpoint": "/api/alpha/decisions",
+  "endpoint": "/api/v1/decisions",
   "models": [
     {
       "id": "baseten/bison-1",
@@ -39,7 +39,7 @@
       "name": "Cloudflare: Clef",
       "canonical_slug": "cloudflare/clef",
       "context": 65537,
-      "prompt": "0.00000024",
+      "prompt": "0.000000192",
       "request": "0",
       "webSearch": "0",
       "input_modalities": [
@@ -216,6 +216,21 @@
       "gateway_model": "drex-max-finance"
     },
     {
+      "id": "nace-ai/drex-max-v2",
+      "name": "Nace.AI: Drex Max v2",
+      "canonical_slug": "nace-ai/drex-max-v2-20261214",
+      "context": 262144,
+      "prompt": "0.00000006",
+      "request": "0",
+      "webSearch": "0",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "expiration_date": null,
+      "gateway_model": "drex-max-v2"
+    },
+    {
       "id": "baseten/elephant-1",
       "name": "Baseten: Elephant 1",
       "canonical_slug": "baseten/elephant-1-20261021",
@@ -267,7 +282,7 @@
       "id": "baseten/groundhog-1",
       "name": "Baseten: Groundhog 1",
       "canonical_slug": "baseten/groundhog-1-20261120",
-      "context": 16384,
+      "context": 131072,
       "prompt": "0.000000035",
       "request": "0",
       "webSearch": "0",
@@ -565,6 +580,20 @@
       "gateway_model": "pplx-decider-v1.3:free"
     },
     {
+      "id": "morph/prism",
+      "name": "Morph: Prism",
+      "canonical_slug": "morph/prism-20261205",
+      "context": 16384,
+      "prompt": "0.000000042",
+      "request": "0",
+      "webSearch": "0",
+      "input_modalities": [
+        "text"
+      ],
+      "expiration_date": null,
+      "gateway_model": "prism"
+    },
+    {
       "id": "morph/reflex",
       "name": "Morph: Reflex",
       "canonical_slug": "morph/reflex-20261103",
@@ -689,14 +718,14 @@
     {
       "id": "nace-ai/drex-v2.0",
       "endpoints": [
-        "/api/alpha/decisions"
+        "/api/v1/decisions"
       ],
       "retired": "OpenRouter retires it on 2026-12-15"
     },
     {
       "id": "nace-ai/drex-v1.5",
       "endpoints": [
-        "/api/alpha/decisions"
+        "/api/v1/decisions"
       ],
       "retired": "OpenRouter retires it on 2026-12-15"
     }
