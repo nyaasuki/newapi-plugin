@@ -21,7 +21,7 @@ locale: zh-CN
 | `POST /nyaasuki_decision/v1/systemone` | 同上，带插件 key 前缀，只会由本插件处理。 |
 
 在 New API 里，每个模型的名称是去掉厂商前缀的 OpenRouter ID：客户端调用 `d1.2`，网关里显示和计费的也是 `d1.2`，发给 OpenRouter 的是 `liquid/d1.2`。响应里的 `model` 字段同样是 `d1.2`。
-插件支持 OpenRouter 目录在 2026-12-15 列出的、可通过 Decisions API 调用的模型中的 47 个：
+插件支持 OpenRouter 目录在 2026-12-16 列出的、可通过 Decisions API 调用的模型中的 52 个：
 
 | New API 模型 | OpenRouter ID |
 | --- | --- |
@@ -36,6 +36,8 @@ locale: zh-CN
 | `clef-flash` | `cloudflare/clef-flash` |
 | `clef-omni` | `cloudflare/clef-omni` |
 | `gemini-decision-1` | `google/gemini-decision-1` |
+| `gemini-decision-2` | `google/gemini-decision-2` |
+| `gemini-decision-latest` | `~google/gemini-decision-latest` |
 | `heygen-decision-1` | `heygen/heygen-decision-1` |
 | `heygen-decision-1-turbo` | `heygen/heygen-decision-1-turbo` |
 | `kev-4b` | `jaredpalmer/kev-4b` |
@@ -43,6 +45,7 @@ locale: zh-CN
 | `d1-ultra` | `liquid/d1-ultra` |
 | `d1-ultra-latest` | `~liquid/d1-ultra-latest` |
 | `d1.2` | `liquid/d1.2` |
+| `d1.3` | `liquid/d1.3` |
 | `d1.3-ultra` | `liquid/d1.3-ultra` |
 | `microsoft-decision-1` | `microsoft/microsoft-decision-1` |
 | `microsoft-decision-1.1` | `microsoft/microsoft-decision-1.1` |
@@ -51,6 +54,8 @@ locale: zh-CN
 | `drex-max` | `nace-ai/drex-max` |
 | `drex-max-finance` | `nace-ai/drex-max-finance` |
 | `drex-max-v2` | `nace-ai/drex-max-v2` |
+| `nemotron-3.5-decision-8b` | `nvidia/nemotron-3.5-decision-8b` |
+| `nemotron-3.5-decision-8b:free` | `nvidia/nemotron-3.5-decision-8b:free` |
 | `gpt-6-luna-decisions` | `openai/gpt-6-luna-decisions` |
 | `decisions-fast` | `parallel/decisions-fast` |
 | `pplx-decider-flash-latest` | `~perplexity/pplx-decider-flash-latest` |
@@ -73,7 +78,7 @@ locale: zh-CN
 | `solar-decide` | `upstage/solar-decide` |
 | `solar-decide-flash` | `upstage/solar-decide-flash` |
 
-目录里的 `cloudflare/clairic` 只支持 Extractions API，插件不收录。`liquid/d1.2-ultra` 已于 2026-12-11 被 OpenRouter 下架，1.2.4 版起移除，请改用 `d1.3-ultra`。`nace-ai/drex-v1.5` 和 `nace-ai/drex-v2.0` 已于 2026-12-15 被 OpenRouter 下架，插件已提前移除（1.2.5 版仍包含）。OpenRouter 标注 `nace-ai/drex-max` 和 `nace-ai/drex-max-finance` 将于 2026-12-19 下架。
+目录里的 `cloudflare/clairic` 只支持 Extractions API，插件不收录。`liquid/d1.2-ultra` 已于 2026-12-11 被 OpenRouter 下架，1.2.4 版起移除，请改用 `d1.3-ultra`。`nace-ai/drex-v1.5` 和 `nace-ai/drex-v2.0` 已于 2026-12-15 被 OpenRouter 下架，插件已提前移除（1.2.5 版仍包含）。OpenRouter 标注 `nace-ai/drex-max` 和 `nace-ai/drex-max-finance` 将于 2026-12-19 下架，`~perplexity/pplx-decider-flash-latest` 和 `perplexity/pplx-decider-flash-v1.2` 将于 2026-12-28 下架。
 
 OpenRouter 已于 2026-11-20 下架 `liquid/d1`，随后将 `liquid/d1.1` 移出 Decisions 目录。使用 `d1` 或 `d1.1` 的站点，请将渠道模型列表和客户端请求中的模型改为 `d1.2`。使用上游价格同步的站点请导入并应用 `d1.2` 的价格。
 
@@ -91,12 +96,12 @@ TypeSafe 插件也提供 `POST /v1/systemone`。两个插件都安装时，每�
 - 按输入 token 计费，与 OpenRouter 标价一致。`d1.2` 每百万输入 token 0.02 美元，表达式为 `tier("base", u("input_tokens") * 0.02 / 1000000)`。`decisions-fast` 按次收费 0.001 美元：`tier("base", 0.001)`。免费模型用 `tier("base", 0)`。
 - 按 OpenRouter 费用计费，收取 OpenRouter 在 `usage.cost` 里报告的金额，包含按次费用和联网搜索费用：`tier("base", u("upstream_cost"))`。需要加价时乘以倍率，例如 `tier("base", u("upstream_cost") * 1.2)`。使用 BYOK 的 OpenRouter Key 时，`usage.cost` 只包含 OpenRouter 的服务费。
 
-`gemini-decision-1` 的联网搜索单独收费，建议按 OpenRouter 费用计费。
+`gemini-decision-1`、`gemini-decision-2` 和 `gemini-decision-latest` 的联网搜索单独收费，建议按 OpenRouter 费用计费。
 请求到达时，网关按该模型的完整上下文和标价预扣额度。OpenRouter 返回结果后，按它报告的用量结算。
 
 ### 价格同步
 
-47 个模型的价格可以用 New API 的上游价格同步导入，不必逐个填写。本仓库按 OpenRouter 官方目录生成了一份价格源，格式与 New API 的 `/api/ratio_config` 相同：
+52 个模型的价格可以用 New API 的上游价格同步导入，不必逐个填写。本仓库按 OpenRouter 官方目录生成了一份价格源，格式与 New API 的 `/api/ratio_config` 相同：
 
 ```text
 https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_decision.json
@@ -106,7 +111,7 @@ https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_d
 2. 把该渠道的接口设为 custom，填入上面的价格源地址。
 3. 获取价格，勾选要采用的模型，然后应用。
 
-价格源按 OpenRouter 标价对输入 token 计费，有按次费用的模型再加上按次费用。`gemini-decision-1` 按 OpenRouter 实际费用计费，因为只有这样才包含联网搜索费用。免费模型不收费。同步时价格原样导入，需要加价的话，同步后再修改。
+价格源按 OpenRouter 标价对输入 token 计费，有按次费用的模型再加上按次费用。Gemini Decision 系列按 OpenRouter 实际费用计费，因为只有这样才包含联网搜索费用。免费模型不收费。同步时价格原样导入，需要加价的话，同步后再修改。
 价格源每天按 OpenRouter 目录自动更新，再同步一次就能拿到 OpenRouter 的最新价格。仍在插件白名单中的下架模型会在价格源里保留最后一次的价格。
 通过 New API (60) 渠道接入本站的下游网关，可以用 `pricing` 接口从本站同步价格。
 
