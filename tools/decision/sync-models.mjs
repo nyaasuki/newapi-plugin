@@ -162,6 +162,7 @@ function selectModels(entries) {
       prompt: price(pricing.prompt, "prompt", entry.id),
       request: price(pricing.request, "request", entry.id),
       webSearch: price(pricing.web_search, "web_search", entry.id),
+      completion: price(pricing.completion, "completion", entry.id),
       input_modalities: (entry.architecture && entry.architecture.input_modalities) || [],
       expiration_date: entry.expiration_date || null,
     });
@@ -255,11 +256,18 @@ function tokenExpression(model) {
 
 const COST_EXPRESSION = 'tier("base", u("upstream_cost"))';
 
+// Whether OpenRouter charges the model for something the input token price
+// does not cover: web searches, or output tokens.
+function chargesBeyondInput(model) {
+  return Number(model.webSearch) > 0 || Number(model.completion) > 0;
+}
+
 // The feed prices a model at OpenRouter's list price per input token, plus its
-// per-request fee. A model that also charges per web search is priced at the
-// cost OpenRouter reports, since only that includes the searches.
+// per-request fee. A model that also charges per web search or per output
+// token is priced at the cost OpenRouter reports, since only that includes
+// those charges.
 function feedExpression(model) {
-  return Number(model.webSearch) > 0 ? COST_EXPRESSION : tokenExpression(model);
+  return chargesBeyondInput(model) ? COST_EXPRESSION : tokenExpression(model);
 }
 
 function suggestedPricing(models) {
@@ -273,8 +281,14 @@ function suggestedPricing(models) {
         input_per_million_usd: Number(perMillion(model.prompt)),
         per_request_usd: Number(model.request),
         per_web_search_usd: Number(model.webSearch),
+        output_per_million_usd: Number(perMillion(model.completion || 0)),
       },
-      note: Number(model.webSearch) > 0 ? "Web search is billed per search; only by_upstream_cost covers it." : undefined,
+      note:
+        Number(model.webSearch) > 0
+          ? "Web search is billed per search; only by_upstream_cost covers it."
+          : Number(model.completion) > 0
+            ? "Output tokens are billed; only by_upstream_cost covers them."
+            : undefined,
     };
   }
   return result;
