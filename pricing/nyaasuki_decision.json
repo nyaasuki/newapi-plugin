@@ -94,7 +94,7 @@
       "jev-1.13": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)",
       "jev-1.14": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)",
       "jev-1.16": "tier(\"base\", u(\"input_tokens\") * 0.021 / 1000000)",
-      "jev-latest": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)",
+      "jev-latest": "tier(\"base\", u(\"input_tokens\") * 0.021 / 1000000)",
       "joey-1": "tier(\"base\", u(\"input_tokens\") * 0.01 / 1000000)",
       "kev-4b": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)",
       "lingdt-decision-fast-1.0:free": "tier(\"base\", 0)",
