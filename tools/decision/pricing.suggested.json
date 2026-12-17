@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-16",
+  "snapshot": "2026-12-17",
   "plugin": "nyaasuki_decision",
   "models": {
     "bison-1": {
@@ -9,7 +9,8 @@
       "list_price": {
         "input_per_million_usd": 0.1,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "classify-1": {
@@ -19,7 +20,8 @@
       "list_price": {
         "input_per_million_usd": 0.04,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "clef": {
@@ -29,7 +31,8 @@
       "list_price": {
         "input_per_million_usd": 0.192,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "clef-2": {
@@ -39,7 +42,8 @@
       "list_price": {
         "input_per_million_usd": 0.24,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "clef-flash": {
@@ -49,7 +53,8 @@
       "list_price": {
         "input_per_million_usd": 0.038,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "clef-omni": {
@@ -59,7 +64,8 @@
       "list_price": {
         "input_per_million_usd": 0.15,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "d1-latest": {
@@ -69,7 +75,8 @@
       "list_price": {
         "input_per_million_usd": 0.02,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "d1-ultra": {
@@ -79,7 +86,8 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "d1-ultra-latest": {
@@ -89,7 +97,8 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "d1.2": {
@@ -99,7 +108,8 @@
       "list_price": {
         "input_per_million_usd": 0.02,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "d1.3": {
@@ -109,7 +119,8 @@
       "list_price": {
         "input_per_million_usd": 0.02,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "d1.3-ultra": {
@@ -119,7 +130,8 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "decisions-fast": {
@@ -129,7 +141,8 @@
       "list_price": {
         "input_per_million_usd": 0,
         "per_request_usd": 0.001,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "drex-max": {
@@ -139,7 +152,8 @@
       "list_price": {
         "input_per_million_usd": 0.06,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "drex-max-finance": {
@@ -149,7 +163,8 @@
       "list_price": {
         "input_per_million_usd": 0.06,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "drex-max-v2": {
@@ -159,7 +174,8 @@
       "list_price": {
         "input_per_million_usd": 0.06,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "elephant-1": {
@@ -169,7 +185,8 @@
       "list_price": {
         "input_per_million_usd": 0.035,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "gemini-decision-1": {
@@ -179,7 +196,8 @@
       "list_price": {
         "input_per_million_usd": 0.1,
         "per_request_usd": 0,
-        "per_web_search_usd": 0.014
+        "per_web_search_usd": 0.014,
+        "output_per_million_usd": 0
       },
       "note": "Web search is billed per search; only by_upstream_cost covers it."
     },
@@ -190,7 +208,8 @@
       "list_price": {
         "input_per_million_usd": 0.1,
         "per_request_usd": 0,
-        "per_web_search_usd": 0.014
+        "per_web_search_usd": 0.014,
+        "output_per_million_usd": 0
       },
       "note": "Web search is billed per search; only by_upstream_cost covers it."
     },
@@ -201,7 +220,8 @@
       "list_price": {
         "input_per_million_usd": 0.1,
         "per_request_usd": 0,
-        "per_web_search_usd": 0.014
+        "per_web_search_usd": 0.014,
+        "output_per_million_usd": 0
       },
       "note": "Web search is billed per search; only by_upstream_cost covers it."
     },
@@ -212,7 +232,8 @@
       "list_price": {
         "input_per_million_usd": 0.1,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "groundhog-1": {
@@ -222,7 +243,30 @@
       "list_price": {
         "input_per_million_usd": 0.035,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
+      }
+    },
+    "guardian-1-decider": {
+      "openrouter_id": "perplexity/guardian-1-decider",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.02 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.02,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
+      }
+    },
+    "guardian-decider-latest": {
+      "openrouter_id": "~perplexity/guardian-decider-latest",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.02 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.02,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "heygen-decision-1": {
@@ -232,7 +276,8 @@
       "list_price": {
         "input_per_million_usd": 0.14,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "heygen-decision-1-turbo": {
@@ -242,7 +287,8 @@
       "list_price": {
         "input_per_million_usd": 0.09,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "jev-1.13": {
@@ -252,7 +298,8 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "jev-1.14": {
@@ -262,7 +309,19 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
+      }
+    },
+    "jev-1.16": {
+      "openrouter_id": "typesafe/jev-1.16",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.021 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.021,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "jev-latest": {
@@ -272,7 +331,8 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "joey-1": {
@@ -282,7 +342,8 @@
       "list_price": {
         "input_per_million_usd": 0.01,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "kev-4b": {
@@ -292,7 +353,8 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "lingdt-decision-fast-1.0:free": {
@@ -302,7 +364,8 @@
       "list_price": {
         "input_per_million_usd": 0,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "mammoth-1": {
@@ -312,7 +375,8 @@
       "list_price": {
         "input_per_million_usd": 0.1,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "microsoft-decision-1": {
@@ -322,7 +386,8 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "microsoft-decision-1.1": {
@@ -332,7 +397,8 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "nemotron-3.5-decision-8b": {
@@ -342,7 +408,8 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "nemotron-3.5-decision-8b:free": {
@@ -352,7 +419,8 @@
       "list_price": {
         "input_per_million_usd": 0,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "pplx-decider-flash-latest": {
@@ -362,7 +430,8 @@
       "list_price": {
         "input_per_million_usd": 0.01,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "pplx-decider-flash-latest:free": {
@@ -372,7 +441,8 @@
       "list_price": {
         "input_per_million_usd": 0,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "pplx-decider-flash-v1.2": {
@@ -382,7 +452,8 @@
       "list_price": {
         "input_per_million_usd": 0.01,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "pplx-decider-flash-v1.3:free": {
@@ -392,7 +463,8 @@
       "list_price": {
         "input_per_million_usd": 0,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "pplx-decider-latest": {
@@ -402,7 +474,8 @@
       "list_price": {
         "input_per_million_usd": 0.02,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "pplx-decider-latest:free": {
@@ -412,7 +485,8 @@
       "list_price": {
         "input_per_million_usd": 0,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "pplx-decider-v1.2": {
@@ -422,7 +496,8 @@
       "list_price": {
         "input_per_million_usd": 0.02,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "pplx-decider-v1.3:free": {
@@ -432,7 +507,8 @@
       "list_price": {
         "input_per_million_usd": 0,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "prism": {
@@ -442,7 +518,19 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
+      }
+    },
+    "raven-1:free": {
+      "openrouter_id": "langchain/raven-1:free",
+      "by_input_tokens": "tier(\"base\", 0)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "reflex": {
@@ -452,8 +540,21 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
+    },
+    "sage2": {
+      "openrouter_id": "levanto/sage2",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.1 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.1,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 1
+      },
+      "note": "Output tokens are billed; only by_upstream_cost covers them."
     },
     "solar-decide": {
       "openrouter_id": "upstage/solar-decide",
@@ -462,7 +563,8 @@
       "list_price": {
         "input_per_million_usd": 0.05,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "solar-decide-flash": {
@@ -472,7 +574,8 @@
       "list_price": {
         "input_per_million_usd": 0.05,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "span-01": {
@@ -482,7 +585,8 @@
       "list_price": {
         "input_per_million_usd": 0.02,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "span-01-lite": {
@@ -492,7 +596,8 @@
       "list_price": {
         "input_per_million_usd": 0,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "span-01-lite:free": {
@@ -502,7 +607,8 @@
       "list_price": {
         "input_per_million_usd": 0,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "span-02": {
@@ -512,7 +618,8 @@
       "list_price": {
         "input_per_million_usd": 0.01,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     },
     "tev1-4b-experimental": {
@@ -522,7 +629,8 @@
       "list_price": {
         "input_per_million_usd": 0.042,
         "per_request_usd": 0,
-        "per_web_search_usd": 0
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
       }
     }
   }
