@@ -56,6 +56,8 @@ const RETIRED = {
   "liquid/d1.2-ultra": "OpenRouter retires it on 2026-12-11",
   "nace-ai/drex-v1.5": "OpenRouter retires it on 2026-12-15",
   "nace-ai/drex-v2.0": "OpenRouter retires it on 2026-12-15",
+  "nace-ai/drex-max": "OpenRouter retires it on 2026-12-19; use drex-max-v2",
+  "nace-ai/drex-max-finance": "OpenRouter retires it on 2026-12-19",
 };
 
 function parseArgs(argv) {

@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-17",
+  "snapshot": "2026-12-18",
   "plugin": "nyaasuki_decision",
   "models": {
     "bison-1": {
@@ -141,28 +141,6 @@
       "list_price": {
         "input_per_million_usd": 0,
         "per_request_usd": 0.001,
-        "per_web_search_usd": 0,
-        "output_per_million_usd": 0
-      }
-    },
-    "drex-max": {
-      "openrouter_id": "nace-ai/drex-max",
-      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.06 / 1000000)",
-      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
-      "list_price": {
-        "input_per_million_usd": 0.06,
-        "per_request_usd": 0,
-        "per_web_search_usd": 0,
-        "output_per_million_usd": 0
-      }
-    },
-    "drex-max-finance": {
-      "openrouter_id": "nace-ai/drex-max-finance",
-      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.06 / 1000000)",
-      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
-      "list_price": {
-        "input_per_million_usd": 0.06,
-        "per_request_usd": 0,
         "per_web_search_usd": 0,
         "output_per_million_usd": 0
       }

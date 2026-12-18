@@ -8,7 +8,7 @@ locale: zh-CN
 ## 渠道设置
 
 - 渠道类型选任务插件 (61)，并绑定 OpenRouter Decision 插件（key 为 `nyaasuki_decision`）。
-- 密钥填 OpenRouter 的 API Key，详见 [Decisions API 文档](https://openrouter.ai/docs/api/api-reference/alphadecisions/submit-a-decisions-request)。
+- 密钥填 OpenRouter 的 API Key，详见 [Decisions API 文档](https://openrouter.ai/docs/api/api-reference/decisions/submit-a-decisions-request)。
 - API 地址留空时使用 `https://openrouter.ai`。地址末尾带 `/api` 或 `/api/v1` 也可以。
 - 按下表的 New API 模型名，把要提供的模型加到渠道的模型列表里。模型权限和分组和其他渠道一样生效。
 - 如果上游是另一台 New API 网关，渠道类型选 New API (60)，填写该网关的地址和它的令牌。上游网关也需要安装 OpenRouter Decision 插件。
@@ -21,7 +21,7 @@ locale: zh-CN
 | `POST /nyaasuki_decision/v1/systemone` | 同上，带插件 key 前缀，只会由本插件处理。 |
 
 在 New API 里，每个模型的名称是去掉厂商前缀的 OpenRouter ID：客户端调用 `d1.2`，网关里显示和计费的也是 `d1.2`，发给 OpenRouter 的是 `liquid/d1.2`。响应里的 `model` 字段同样是 `d1.2`。
-插件支持 OpenRouter 目录在 2026-12-17 列出的、可通过 Decisions API 调用的模型中的 57 个：
+插件支持 OpenRouter 目录在 2026-12-18 列出的、可通过 Decisions API 调用的模型中的 55 个：
 
 | New API 模型 | OpenRouter ID |
 | --- | --- |
@@ -53,8 +53,6 @@ locale: zh-CN
 | `microsoft-decision-1.1` | `microsoft/microsoft-decision-1.1` |
 | `prism` | `morph/prism` |
 | `reflex` | `morph/reflex` |
-| `drex-max` | `nace-ai/drex-max` |
-| `drex-max-finance` | `nace-ai/drex-max-finance` |
 | `drex-max-v2` | `nace-ai/drex-max-v2` |
 | `nemotron-3.5-decision-8b` | `nvidia/nemotron-3.5-decision-8b` |
 | `nemotron-3.5-decision-8b:free` | `nvidia/nemotron-3.5-decision-8b:free` |
@@ -83,7 +81,7 @@ locale: zh-CN
 | `solar-decide` | `upstage/solar-decide` |
 | `solar-decide-flash` | `upstage/solar-decide-flash` |
 
-目录里的 `cloudflare/clairic` 只支持 Extractions API，插件不收录。`liquid/d1.2-ultra` 已于 2026-12-11 被 OpenRouter 下架，1.2.4 版起移除，请改用 `d1.3-ultra`。`nace-ai/drex-v1.5` 和 `nace-ai/drex-v2.0` 已于 2026-12-15 被 OpenRouter 下架，插件已提前移除（1.2.5 版仍包含）。OpenRouter 标注 `nace-ai/drex-max` 和 `nace-ai/drex-max-finance` 将于 2026-12-19 下架，`~perplexity/pplx-decider-flash-latest` 和 `perplexity/pplx-decider-flash-v1.2` 将于 2026-12-28 下架。
+目录里的 `cloudflare/clairic` 只支持 Extractions API，插件不收录。`liquid/d1.2-ultra` 已于 2026-12-11 被 OpenRouter 下架，1.2.4 版起移除，请改用 `d1.3-ultra`。`nace-ai/drex-v1.5` 和 `nace-ai/drex-v2.0` 已于 2026-12-15 被 OpenRouter 下架，插件已提前移除（1.2.5 版仍包含）。`nace-ai/drex-max` 和 `nace-ai/drex-max-finance` 将于 2026-12-19 被 OpenRouter 下架，插件已提前移除（1.2.9 版仍包含）；`drex-max` 请改用 `drex-max-v2`，`drex-max-finance` 没有后继型号。OpenRouter 标注 `~perplexity/pplx-decider-flash-latest` 和 `perplexity/pplx-decider-flash-v1.2` 将于 2026-12-28 下架。
 
 OpenRouter 已于 2026-11-20 下架 `liquid/d1`，随后将 `liquid/d1.1` 移出 Decisions 目录。使用 `d1` 或 `d1.1` 的站点，请将渠道模型列表和客户端请求中的模型改为 `d1.2`。使用上游价格同步的站点请导入并应用 `d1.2` 的价格。
 
@@ -106,7 +104,7 @@ TypeSafe 插件也提供 `POST /v1/systemone`。两个插件都安装时，每�
 
 ### 价格同步
 
-57 个模型的价格可以用 New API 的上游价格同步导入，不必逐个填写。本仓库按 OpenRouter 官方目录生成了一份价格源，格式与 New API 的 `/api/ratio_config` 相同：
+55 个模型的价格可以用 New API 的上游价格同步导入，不必逐个填写。本仓库按 OpenRouter 官方目录生成了一份价格源，格式与 New API 的 `/api/ratio_config` 相同：
 
 ```text
 https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_decision.json
