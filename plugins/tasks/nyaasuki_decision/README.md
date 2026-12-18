@@ -9,7 +9,7 @@ Answers typed questions about text, data or media with any decision model on Ope
 ## Channel setup
 
 - Choose the Task Plugin (61) channel type and bind the OpenRouter Decision plugin (key `nyaasuki_decision`).
-- The key is an OpenRouter API key. See the [Decisions API reference](https://openrouter.ai/docs/api/api-reference/alphadecisions/submit-a-decisions-request).
+- The key is an OpenRouter API key. See the [Decisions API reference](https://openrouter.ai/docs/api/api-reference/decisions/submit-a-decisions-request).
 - Leave the API address empty to use `https://openrouter.ai`. An address ending in `/api` or `/api/v1` also works.
 - Add the models you want to offer to the channel, by their New API names below. Model permissions and groups work as on any other channel.
 - To use another New API gateway as the upstream, choose New API (60) and enter that gateway's address and one of its tokens. That gateway needs the OpenRouter Decision plugin too.
@@ -22,7 +22,7 @@ Answers typed questions about text, data or media with any decision model on Ope
 | `POST /nyaasuki_decision/v1/systemone` | The same, under the plugin key; only this plugin answers it. |
 
 In New API each model is named by its OpenRouter ID without the vendor prefix: clients call `d1.2`, and the gateway shows and bills `d1.2`, while OpenRouter receives `liquid/d1.2`. The reply's `model` field also says `d1.2`.
-The plugin serves 57 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-17:
+The plugin serves 55 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-18:
 
 | New API model | OpenRouter ID |
 | --- | --- |
@@ -54,8 +54,6 @@ The plugin serves 57 of the models that OpenRouter's catalog listed for the Deci
 | `microsoft-decision-1.1` | `microsoft/microsoft-decision-1.1` |
 | `prism` | `morph/prism` |
 | `reflex` | `morph/reflex` |
-| `drex-max` | `nace-ai/drex-max` |
-| `drex-max-finance` | `nace-ai/drex-max-finance` |
 | `drex-max-v2` | `nace-ai/drex-max-v2` |
 | `nemotron-3.5-decision-8b` | `nvidia/nemotron-3.5-decision-8b` |
 | `nemotron-3.5-decision-8b:free` | `nvidia/nemotron-3.5-decision-8b:free` |
@@ -84,7 +82,7 @@ The plugin serves 57 of the models that OpenRouter's catalog listed for the Deci
 | `solar-decide` | `upstage/solar-decide` |
 | `solar-decide-flash` | `upstage/solar-decide-flash` |
 
-`cloudflare/clairic` is in the catalog but serves only the Extractions API, so the plugin leaves it out. OpenRouter retired `liquid/d1.2-ultra` on 2026-12-11, and version 1.2.4 removed it; use `d1.3-ultra`. `nace-ai/drex-v1.5` and `nace-ai/drex-v2.0` are left out because OpenRouter retired them on 2026-12-15; version 1.2.5 still lists them. OpenRouter lists `nace-ai/drex-max` and `nace-ai/drex-max-finance` as expiring on 2026-12-19, and `~perplexity/pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-v1.2` as expiring on 2026-12-28.
+`cloudflare/clairic` is in the catalog but serves only the Extractions API, so the plugin leaves it out. OpenRouter retired `liquid/d1.2-ultra` on 2026-12-11, and version 1.2.4 removed it; use `d1.3-ultra`. `nace-ai/drex-v1.5` and `nace-ai/drex-v2.0` are left out because OpenRouter retired them on 2026-12-15; version 1.2.5 still lists them. `nace-ai/drex-max` and `nace-ai/drex-max-finance` are left out because OpenRouter retires them on 2026-12-19; use `drex-max-v2` in place of `drex-max` (`drex-max-finance` has no successor). Version 1.2.9 still lists them. OpenRouter lists `~perplexity/pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-v1.2` as expiring on 2026-12-28.
 
 OpenRouter retired `liquid/d1` on 2026-11-20 and has since removed `liquid/d1.1` from the Decisions catalog. If you use `d1` or `d1.1`, replace it with `d1.2` in the channel model list and in client requests. If you use upstream price sync, import and apply the `d1.2` price.
 
@@ -107,7 +105,7 @@ When the request arrives, the gateway reserves quota for the model's full contex
 
 ### Price sync
 
-The prices of all 57 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
+The prices of all 55 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
 
 ```text
 https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_decision.json

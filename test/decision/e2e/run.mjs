@@ -171,7 +171,7 @@ async function testGatewayA(a, token, requests) {
     !(oldPath.body && oldPath.body.answers) && requests.length === beforeOld,
     { status: oldPath.status, body: String(oldPath.text || "").slice(0, 80) },
   );
-  check("upstream receives POST /api/alpha/decisions", sent && sent.url === "/api/alpha/decisions", sent && sent.url);
+  check("upstream receives POST /api/v1/decisions", sent && sent.url === "/api/v1/decisions", sent && sent.url);
   check("upstream receives the channel's OpenRouter key", sent && sent.headers.authorization === "Bearer " + MOCK_KEY);
   check(
     "upstream body carries the OpenRouter ID liquid/d1.2 and the client's state and questions",
@@ -249,7 +249,7 @@ async function testGatewayA(a, token, requests) {
     check("the retired d1.2-ultra (liquid/d1.2-ultra) is rejected with 400", reply.status === 400, reply.body);
     note("error body: " + reply.text);
   }
-  for (const retired of ["drex-v1.5", "drex-v2.0"]) {
+  for (const retired of ["drex-v1.5", "drex-v2.0", "drex-max", "drex-max-finance"]) {
     if (plugin.meta.models.includes(retired)) continue;
     reply = await a.decide(token, { model: retired, state: "hello", questions: { q: { type: "noul" } } });
     check("the retired " + retired + " (nace-ai/" + retired + ") is rejected with 400", reply.status === 400, reply.body);

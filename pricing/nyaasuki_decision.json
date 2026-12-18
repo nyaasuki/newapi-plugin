@@ -2,7 +2,7 @@
   "success": true,
   "message": "",
   "plugin": "nyaasuki_decision",
-  "snapshot": "2026-12-17",
+  "snapshot": "2026-12-18",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "data": {
     "billing_mode": {
@@ -19,8 +19,6 @@
       "d1.3": "tiered_expr",
       "d1.3-ultra": "tiered_expr",
       "decisions-fast": "tiered_expr",
-      "drex-max": "tiered_expr",
-      "drex-max-finance": "tiered_expr",
       "drex-max-v2": "tiered_expr",
       "elephant-1": "tiered_expr",
       "gemini-decision-1": "tiered_expr",
@@ -78,8 +76,6 @@
       "d1.3": "tier(\"base\", u(\"input_tokens\") * 0.02 / 1000000)",
       "d1.3-ultra": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)",
       "decisions-fast": "tier(\"base\", 0.001)",
-      "drex-max": "tier(\"base\", u(\"input_tokens\") * 0.06 / 1000000)",
-      "drex-max-finance": "tier(\"base\", u(\"input_tokens\") * 0.06 / 1000000)",
       "drex-max-v2": "tier(\"base\", u(\"input_tokens\") * 0.06 / 1000000)",
       "elephant-1": "tier(\"base\", u(\"input_tokens\") * 0.035 / 1000000)",
       "gemini-decision-1": "tier(\"base\", u(\"upstream_cost\"))",

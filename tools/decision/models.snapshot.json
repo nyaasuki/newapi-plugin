@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-17",
+  "snapshot": "2026-12-18",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "endpoint": "/api/v1/decisions",
   "models": [
@@ -212,38 +212,6 @@
       ],
       "expiration_date": null,
       "gateway_model": "decisions-fast"
-    },
-    {
-      "id": "nace-ai/drex-max",
-      "name": "Nace.AI: Drex Max",
-      "canonical_slug": "nace-ai/drex-max-20261016",
-      "context": 262144,
-      "prompt": "0.00000006",
-      "request": "0",
-      "webSearch": "0",
-      "completion": "0",
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "expiration_date": "2026-12-19",
-      "gateway_model": "drex-max"
-    },
-    {
-      "id": "nace-ai/drex-max-finance",
-      "name": "Nace.AI: Drex Max Finance",
-      "canonical_slug": "nace-ai/drex-max-finance-20261110",
-      "context": 262144,
-      "prompt": "0.00000006",
-      "request": "0",
-      "webSearch": "0",
-      "completion": "0",
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "expiration_date": "2026-12-19",
-      "gateway_model": "drex-max-finance"
     },
     {
       "id": "nace-ai/drex-max-v2",
@@ -487,7 +455,7 @@
       "name": "TypeSafe: Jev Latest",
       "canonical_slug": "~typesafe/jev-latest",
       "context": 262144,
-      "prompt": "0.000000042",
+      "prompt": "0.000000021",
       "request": "0",
       "webSearch": "0",
       "completion": "0",
@@ -919,10 +887,24 @@
   ],
   "excluded": [
     {
+      "id": "nace-ai/drex-max-finance",
+      "endpoints": [
+        "/api/v1/decisions"
+      ],
+      "retired": "OpenRouter retires it on 2026-12-19"
+    },
+    {
       "id": "cloudflare/clairic",
       "endpoints": [
         "/api/alpha/extractions"
       ]
+    },
+    {
+      "id": "nace-ai/drex-max",
+      "endpoints": [
+        "/api/v1/decisions"
+      ],
+      "retired": "OpenRouter retires it on 2026-12-19; use drex-max-v2"
     }
   ]
 }

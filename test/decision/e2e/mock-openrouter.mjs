@@ -1,4 +1,4 @@
-// A local stand-in for POST https://openrouter.ai/api/alpha/decisions, used by
+// A local stand-in for POST https://openrouter.ai/api/v1/decisions, used by
 // the end-to-end test. It answers in OpenRouter's documented response shape
 // and records every request it receives.
 import { createServer } from "node:http";
@@ -42,7 +42,7 @@ export function startMock(port, catalog) {
         res.writeHead(status, { "Content-Type": "application/json" });
         res.end(JSON.stringify(body));
       };
-      if (req.method !== "POST" || req.url !== "/api/alpha/decisions") return send(404, { error: { code: 404, message: "Not Found" } });
+      if (req.method !== "POST" || req.url !== "/api/v1/decisions") return send(404, { error: { code: 404, message: "Not Found" } });
       if (req.headers.authorization !== "Bearer " + MOCK_KEY) return send(401, { error: { code: 401, message: "Missing Authentication header" } });
       let body;
       try {
