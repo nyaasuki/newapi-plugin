@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-18",
+  "snapshot": "2026-12-19",
   "plugin": "nyaasuki_decision",
   "models": {
     "bison-1": {
@@ -8,6 +8,17 @@
       "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
       "list_price": {
         "input_per_million_usd": 0.1,
+        "per_request_usd": 0,
+        "per_web_search_usd": 0,
+        "output_per_million_usd": 0
+      }
+    },
+    "celeris-1.1-decision": {
+      "openrouter_id": "celeris/celeris-1.1-decision",
+      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.004 / 1000000)",
+      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
+      "list_price": {
+        "input_per_million_usd": 0.004,
         "per_request_usd": 0,
         "per_web_search_usd": 0,
         "output_per_million_usd": 0
