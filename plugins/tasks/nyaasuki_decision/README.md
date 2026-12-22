@@ -22,7 +22,7 @@ Answers typed questions about text, data or media with any decision model on Ope
 | `POST /nyaasuki_decision/v1/systemone` | The same, under the plugin key; only this plugin answers it. |
 
 In New API each model is named by its OpenRouter ID without the vendor prefix: clients call `d1.2`, and the gateway shows and bills `d1.2`, while OpenRouter receives `liquid/d1.2`. The reply's `model` field also says `d1.2`.
-The plugin serves 56 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-19:
+The plugin serves 57 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-22:
 
 | New API model | OpenRouter ID |
 | --- | --- |
@@ -75,6 +75,7 @@ The plugin serves 56 of the models that OpenRouter's catalog listed for the Deci
 | `span-01-lite:free` | `respan/span-01-lite:free` |
 | `span-02` | `respan/span-02` |
 | `classify-1` | `scaledown/classify-1` |
+| `subq-snap-1.3` | `subquadratic/subq-snap-1.3` |
 | `tev1-4b-experimental` | `togethercomputer/tev1-4b-experimental` |
 | `jev-1.13` | `typesafe/jev-1.13` |
 | `jev-1.14` | `typesafe/jev-1.14` |
@@ -99,14 +100,14 @@ An answer can have the type `refusal` when the model declines a question.
 Each model has two price fields: "Input token unit price" and "Price per USD of OpenRouter cost". Use one of them in each model's expression.
 
 - Billing by input tokens repeats OpenRouter's list price. For `d1.2` at 0.02 USD per million input tokens the expression is `tier("base", u("input_tokens") * 0.02 / 1000000)`. `decisions-fast` charges 0.001 USD per request: `tier("base", 0.001)`. Free models use `tier("base", 0)`.
-- Billing by OpenRouter cost charges what OpenRouter reports in `usage.cost`, which includes per-request, web search and output token fees: `tier("base", u("upstream_cost"))`. Multiply it for a markup, for example `tier("base", u("upstream_cost") * 1.2)`. On a BYOK OpenRouter key, `usage.cost` holds only OpenRouter's fee.
+- Billing by OpenRouter cost charges what OpenRouter reports in `usage.cost`, which includes per-request, web search, output token and image token fees: `tier("base", u("upstream_cost"))`. Multiply it for a markup, for example `tier("base", u("upstream_cost") * 1.2)`. On a BYOK OpenRouter key, `usage.cost` holds only OpenRouter's fee.
 
-`gemini-decision-1`, `gemini-decision-2` and `gemini-decision-latest` charge web searches separately, and `sage2` charges for output tokens, so bill them by OpenRouter cost.
+`gemini-decision-1`, `gemini-decision-2` and `gemini-decision-latest` charge web searches separately, `sage2` charges for output tokens, and `subq-snap-1.3` charges image tokens at twice its text price, so bill them by OpenRouter cost.
 When the request arrives, the gateway reserves quota for the model's full context at list price. When OpenRouter answers, the gateway settles the charge on the usage OpenRouter reports.
 
 ### Price sync
 
-The prices of all 56 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
+The prices of all 57 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
 
 ```text
 https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_decision.json
@@ -116,7 +117,7 @@ https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_d
 2. Set the channel's endpoint to custom and enter the feed address above.
 3. Fetch, select the models to take, and apply.
 
-The feed bills each model by input tokens at OpenRouter's list price, plus the per-request fee where there is one. The Gemini Decision models and `sage2` are billed at the OpenRouter cost, because only that includes their web searches and output tokens. Free models cost nothing. The prices are taken as they are; to add a markup, edit them after syncing.
+The feed bills each model by input tokens at OpenRouter's list price, plus the per-request fee where there is one. The Gemini Decision models, `sage2` and `subq-snap-1.3` are billed at the OpenRouter cost, because only that includes their web searches, output tokens and image tokens. Free models cost nothing. The prices are taken as they are; to add a markup, edit them after syncing.
 The feed is rebuilt from OpenRouter's catalog every day, so syncing again picks up OpenRouter's price changes. A model that has left OpenRouter's catalog keeps its last price in the feed while it remains on the plugin's whitelist.
 A gateway that reaches this one through a New API (60) channel can sync from it with the `pricing` endpoint.
 

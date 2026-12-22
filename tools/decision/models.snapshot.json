@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-19",
+  "snapshot": "2026-12-22",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "endpoint": "/api/v1/decisions",
   "models": [
@@ -12,6 +12,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -28,6 +29,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -43,6 +45,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image",
@@ -60,6 +63,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -76,6 +80,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -92,6 +97,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -108,6 +114,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image",
@@ -126,6 +133,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -142,6 +150,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -158,6 +167,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -174,6 +184,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -190,6 +201,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -206,6 +218,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -222,6 +235,7 @@
       "request": "0.001",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -237,6 +251,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -253,6 +268,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -269,6 +285,7 @@
       "request": "0",
       "webSearch": "0.014",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image",
@@ -288,6 +305,7 @@
       "request": "0",
       "webSearch": "0.014",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image",
@@ -307,6 +325,7 @@
       "request": "0",
       "webSearch": "0.014",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image",
@@ -326,6 +345,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -342,6 +362,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -358,6 +379,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -374,6 +396,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -390,6 +413,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image",
@@ -408,6 +432,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image",
@@ -426,6 +451,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -442,6 +468,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -458,6 +485,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -474,6 +502,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -490,6 +519,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -506,6 +536,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -521,6 +552,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -536,6 +568,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -552,6 +585,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -567,6 +601,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -583,6 +618,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -598,6 +634,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -613,6 +650,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -629,6 +667,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -645,6 +684,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -661,6 +701,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -677,6 +718,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -693,6 +735,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -709,6 +752,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -725,6 +769,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -741,6 +786,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -756,6 +802,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -771,6 +818,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
@@ -787,6 +835,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0.000001",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -802,6 +851,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -817,6 +867,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -832,6 +883,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -847,6 +899,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -862,6 +915,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -877,12 +931,30 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text",
         "image"
       ],
       "expiration_date": null,
       "gateway_model": "span-02"
+    },
+    {
+      "id": "subquadratic/subq-snap-1.3",
+      "name": "Subquadratic: SubQ Snap 1.3",
+      "canonical_slug": "subquadratic/subq-snap-1.3-20261216",
+      "context": 393216,
+      "prompt": "0.00000002",
+      "request": "0",
+      "webSearch": "0",
+      "completion": "0",
+      "imageToken": "0.00000004",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "expiration_date": null,
+      "gateway_model": "subq-snap-1.3"
     },
     {
       "id": "togethercomputer/tev1-4b-experimental",
@@ -893,6 +965,7 @@
       "request": "0",
       "webSearch": "0",
       "completion": "0",
+      "imageToken": "0",
       "input_modalities": [
         "text"
       ],
@@ -902,24 +975,10 @@
   ],
   "excluded": [
     {
-      "id": "nace-ai/drex-max-finance",
-      "endpoints": [
-        "/api/v1/decisions"
-      ],
-      "retired": "OpenRouter retires it on 2026-12-19"
-    },
-    {
       "id": "cloudflare/clairic",
       "endpoints": [
         "/api/alpha/extractions"
       ]
-    },
-    {
-      "id": "nace-ai/drex-max",
-      "endpoints": [
-        "/api/v1/decisions"
-      ],
-      "retired": "OpenRouter retires it on 2026-12-19; use drex-max-v2"
     }
   ]
 }

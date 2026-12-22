@@ -60,6 +60,11 @@ const RETIRED = {
   "nace-ai/drex-max-finance": "OpenRouter retires it on 2026-12-19",
 };
 
+// Catalog price fields this script handles. Cached input is billed at the full
+// input price by the feed. Any other nonzero field gets a warning, because the
+// feed may then charge less than OpenRouter does.
+const KNOWN_PRICES = ["prompt", "completion", "request", "web_search", "image_token", "input_cache_read"];
+
 function parseArgs(argv) {
   const args = { check: false, pricing: false, plugin: null, from: DEFAULT_SOURCE, date: new Date().toISOString().slice(0, 10) };
   for (let i = 0; i < argv.length; i++) {
@@ -156,6 +161,9 @@ function selectModels(entries) {
       continue;
     }
     const pricing = entry.pricing || {};
+    for (const field of Object.keys(pricing))
+      if (!KNOWN_PRICES.includes(field) && Number(pricing[field]) !== 0)
+        console.warn("warning: " + entry.id + " has a " + field + " price (" + pricing[field] + ") that the price feed does not account for");
     kept.push({
       id: entry.id,
       name: entry.name || entry.id,
@@ -165,6 +173,7 @@ function selectModels(entries) {
       request: price(pricing.request, "request", entry.id),
       webSearch: price(pricing.web_search, "web_search", entry.id),
       completion: price(pricing.completion, "completion", entry.id),
+      imageToken: price(pricing.image_token, "image_token", entry.id),
       input_modalities: (entry.architecture && entry.architecture.input_modalities) || [],
       expiration_date: entry.expiration_date || null,
     });
@@ -259,15 +268,20 @@ function tokenExpression(model) {
 const COST_EXPRESSION = 'tier("base", u("upstream_cost"))';
 
 // Whether OpenRouter charges the model for something the input token price
-// does not cover: web searches, or output tokens.
+// does not cover: web searches, output tokens, or image tokens at a price of
+// their own.
 function chargesBeyondInput(model) {
-  return Number(model.webSearch) > 0 || Number(model.completion) > 0;
+  return Number(model.webSearch) > 0 || Number(model.completion) > 0 || chargesImagesApart(model);
+}
+
+function chargesImagesApart(model) {
+  return Number(model.imageToken) > 0 && Number(model.imageToken) !== Number(model.prompt);
 }
 
 // The feed prices a model at OpenRouter's list price per input token, plus its
-// per-request fee. A model that also charges per web search or per output
-// token is priced at the cost OpenRouter reports, since only that includes
-// those charges.
+// per-request fee. A model that also charges per web search, per output token,
+// or a different price per image token is priced at the cost OpenRouter
+// reports, since only that includes those charges.
 function feedExpression(model) {
   return chargesBeyondInput(model) ? COST_EXPRESSION : tokenExpression(model);
 }
@@ -284,13 +298,16 @@ function suggestedPricing(models) {
         per_request_usd: Number(model.request),
         per_web_search_usd: Number(model.webSearch),
         output_per_million_usd: Number(perMillion(model.completion || 0)),
+        image_input_per_million_usd: chargesImagesApart(model) ? Number(perMillion(model.imageToken)) : undefined,
       },
       note:
         Number(model.webSearch) > 0
           ? "Web search is billed per search; only by_upstream_cost covers it."
           : Number(model.completion) > 0
             ? "Output tokens are billed; only by_upstream_cost covers them."
-            : undefined,
+            : chargesImagesApart(model)
+              ? "Image tokens have their own price; only by_upstream_cost covers them."
+              : undefined,
     };
   }
   return result;
