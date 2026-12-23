@@ -1127,8 +1127,7 @@
             "span-01-lite",
             "span-01-lite:free",
             "span-02",
-            "subq-snap-1.3",
-            "tev1-4b-experimental"
+            "subq-snap-1.3"
           ]
         }
       ],
@@ -1223,14 +1222,42 @@
         "span-01-lite",
         "span-01-lite:free",
         "span-02",
-        "subq-snap-1.3",
-        "tev1-4b-experimental"
+        "subq-snap-1.3"
       ],
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.2.12",
+      "latest": "1.2.13",
       "versions": [
+        {
+          "version": "1.2.13",
+          "path": "plugins/tasks/nyaasuki_decision/1.2.13/plugin.js",
+          "sha256": "2636471259a201a734edc3195ef292114045d631f4b30deada0bf45663a1f48f",
+          "minApiVersion": 1,
+          "kind": "task",
+          "baseUrl": "https://openrouter.ai",
+          "auth": "api_key",
+          "readme": {
+            "path": "plugins/tasks/nyaasuki_decision/README.md",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/nyaasuki_decision/1.2.13/CHANGELOG.md",
+            "sha256": "dd3156a1c11ccd55fb19dadecb24fda706dc8eaa68a7b6a844c9934ba7901b48",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/nyaasuki_decision/1.2.13/CHANGELOG.zh-CN.md",
+                "sha256": "7bbe8594c1c872066b05448210e732d24cb76a3aa0ea2baba89b596418534a3a"
+              }
+            }
+          }
+        },
         {
           "version": "1.2.12",
           "path": "plugins/tasks/nyaasuki_decision/1.2.12/plugin.js",
@@ -1241,11 +1268,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1270,11 +1297,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1299,11 +1326,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1328,11 +1355,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1357,11 +1384,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1386,11 +1413,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1415,11 +1442,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1444,11 +1471,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1473,11 +1500,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1502,11 +1529,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1531,11 +1558,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1560,11 +1587,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1589,11 +1616,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1618,11 +1645,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },
@@ -1647,11 +1674,11 @@
           "auth": "api_key",
           "readme": {
             "path": "plugins/tasks/nyaasuki_decision/README.md",
-            "sha256": "4d949c179e99624f4c13c083ad2d8cc240e60359f41fb6ad3e93924b5f29d6ab",
+            "sha256": "a6bff87b005e9ca0dd3f1dfcaf80432ce0322f5bfaa01401eec3137b79b24b00",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/nyaasuki_decision/README.zh-CN.md",
-                "sha256": "864c3dfd3c5ecb9d630a7f7ffab2f1fc6255e0ea0a959195143d9e9d026f43f0"
+                "sha256": "0ad09cb765e0592d6fb5f9d2ec85f777d69ce9be8cafb3f0dae1c91bd0052858"
               }
             }
           },

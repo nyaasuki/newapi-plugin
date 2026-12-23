@@ -2,7 +2,7 @@
   "success": true,
   "message": "",
   "plugin": "nyaasuki_decision",
-  "snapshot": "2026-12-22",
+  "snapshot": "2026-12-23",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "data": {
     "billing_mode": {
@@ -61,14 +61,13 @@
       "span-01-lite": "tiered_expr",
       "span-01-lite:free": "tiered_expr",
       "span-02": "tiered_expr",
-      "subq-snap-1.3": "tiered_expr",
-      "tev1-4b-experimental": "tiered_expr"
+      "subq-snap-1.3": "tiered_expr"
     },
     "billing_expr": {
       "bison-1": "tier(\"base\", u(\"input_tokens\") * 0.1 / 1000000)",
       "celeris-1.1-decision": "tier(\"base\", u(\"input_tokens\") * 0.004 / 1000000)",
       "classify-1": "tier(\"base\", u(\"input_tokens\") * 0.04 / 1000000)",
-      "clef": "tier(\"base\", u(\"input_tokens\") * 0.192 / 1000000)",
+      "clef": "tier(\"base\", u(\"input_tokens\") * 0.24 / 1000000)",
       "clef-2": "tier(\"base\", u(\"input_tokens\") * 0.24 / 1000000)",
       "clef-flash": "tier(\"base\", u(\"input_tokens\") * 0.038 / 1000000)",
       "clef-omni": "tier(\"base\", u(\"input_tokens\") * 0.15 / 1000000)",
@@ -120,8 +119,7 @@
       "span-01-lite": "tier(\"base\", 0)",
       "span-01-lite:free": "tier(\"base\", 0)",
       "span-02": "tier(\"base\", u(\"input_tokens\") * 0.01 / 1000000)",
-      "subq-snap-1.3": "tier(\"base\", u(\"upstream_cost\"))",
-      "tev1-4b-experimental": "tier(\"base\", u(\"input_tokens\") * 0.042 / 1000000)"
+      "subq-snap-1.3": "tier(\"base\", u(\"upstream_cost\"))"
     }
   }
 }
