@@ -2,7 +2,7 @@
   "success": true,
   "message": "",
   "plugin": "nyaasuki_decision",
-  "snapshot": "2026-12-24",
+  "snapshot": "2026-12-25",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "data": {
     "billing_mode": {
@@ -67,7 +67,7 @@
       "bison-1": "tier(\"base\", u(\"input_tokens\") * 0.1 / 1000000)",
       "celeris-1.1-decision": "tier(\"base\", u(\"input_tokens\") * 0.004 / 1000000)",
       "classify-1": "tier(\"base\", u(\"input_tokens\") * 0.04 / 1000000)",
-      "clef": "tier(\"base\", u(\"input_tokens\") * 0.192 / 1000000)",
+      "clef": "tier(\"base\", u(\"input_tokens\") * 0.24 / 1000000)",
       "clef-2": "tier(\"base\", u(\"input_tokens\") * 0.24 / 1000000)",
       "clef-flash": "tier(\"base\", u(\"input_tokens\") * 0.038 / 1000000)",
       "clef-omni": "tier(\"base\", u(\"input_tokens\") * 0.15 / 1000000)",
