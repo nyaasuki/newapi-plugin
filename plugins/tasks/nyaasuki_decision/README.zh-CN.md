@@ -100,7 +100,7 @@ TypeSafe 插件也提供 `POST /v1/systemone`。两个插件都安装时，每�
 - 按输入 token 计费，与 OpenRouter 标价一致。`d1.2` 每百万输入 token 0.02 美元，表达式为 `tier("base", u("input_tokens") * 0.02 / 1000000)`。`decisions-fast` 按次收费 0.001 美元：`tier("base", 0.001)`。免费模型用 `tier("base", 0)`。
 - 按 OpenRouter 费用计费，收取 OpenRouter 在 `usage.cost` 里报告的金额，包含按次费用、联网搜索费用、输出 token 费用和图片 token 费用：`tier("base", u("upstream_cost"))`。需要加价时乘以倍率，例如 `tier("base", u("upstream_cost") * 1.2)`。使用 BYOK 的 OpenRouter Key 时，`usage.cost` 只包含 OpenRouter 的服务费。
 
-`gemini-decision-1`、`gemini-decision-2` 和 `gemini-decision-latest` 的联网搜索单独收费，`sage2` 按输出 token 收费，`subq-snap-1.3` 的图片 token 单价是文字的两倍，建议按 OpenRouter 费用计费。
+`gemini-decision-1`、`gemini-decision-2` 和 `gemini-decision-latest` 的联网搜索单独收费，`sage2` 按输出 token 收费，`subq-snap-1.3` 的图片 token 单价是文字的两倍，建议按 OpenRouter 费用计费。`clef` 也建议这样计费：各供应商的输入价不同，目录标价会在它们之间变动。
 请求到达时，网关按该模型的完整上下文和标价预扣额度。OpenRouter 返回结果后，按它报告的用量结算。
 
 ### 价格同步
@@ -115,7 +115,7 @@ https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_d
 2. 把该渠道的接口设为 custom，填入上面的价格源地址。
 3. 获取价格，勾选要采用的模型，然后应用。
 
-价格源按 OpenRouter 标价对输入 token 计费，有按次费用的模型再加上按次费用。Gemini Decision 系列、`sage2` 和 `subq-snap-1.3` 按 OpenRouter 实际费用计费，因为只有这样才包含联网搜索、输出 token 和图片 token 费用。免费模型不收费。同步时价格原样导入，需要加价的话，同步后再修改。
+价格源按 OpenRouter 标价对输入 token 计费，有按次费用的模型再加上按次费用。Gemini Decision 系列、`sage2` 和 `subq-snap-1.3` 按 OpenRouter 实际费用计费，因为只有这样才包含联网搜索、输出 token 和图片 token 费用。`clef` 的价格取决于处理请求的供应商，因此也按实际费用计费。使用 BYOK 的 OpenRouter Key 时，请自行为这些模型设置输入 token 单价，因为此时返回的费用只包含 OpenRouter 的服务费。免费模型不收费。同步时价格原样导入，需要加价的话，同步后再修改。
 价格源每天按 OpenRouter 目录自动更新，再同步一次就能拿到 OpenRouter 的最新价格。仍在插件白名单中的下架模型会在价格源里保留最后一次的价格。
 通过 New API (60) 渠道接入本站的下游网关，可以用 `pricing` 接口从本站同步价格。
 

@@ -267,6 +267,12 @@ function tokenExpression(model) {
 
 const COST_EXPRESSION = 'tier("base", u("upstream_cost"))';
 
+// Models the feed prices at the OpenRouter cost although their list price is
+// per input token only, with the reason.
+const COST_PRICED = {
+  "cloudflare/clef": "Providers charge different input prices and the list price moves between them; by_upstream_cost follows the actual charge.",
+};
+
 // Whether OpenRouter charges the model for something the input token price
 // does not cover: web searches, output tokens, or image tokens at a price of
 // their own.
@@ -281,9 +287,10 @@ function chargesImagesApart(model) {
 // The feed prices a model at OpenRouter's list price per input token, plus its
 // per-request fee. A model that also charges per web search, per output token,
 // or a different price per image token is priced at the cost OpenRouter
-// reports, since only that includes those charges.
+// reports, since only that includes those charges. So are the models in
+// COST_PRICED.
 function feedExpression(model) {
-  return chargesBeyondInput(model) ? COST_EXPRESSION : tokenExpression(model);
+  return chargesBeyondInput(model) || COST_PRICED[model.id] ? COST_EXPRESSION : tokenExpression(model);
 }
 
 function suggestedPricing(models) {
@@ -307,7 +314,7 @@ function suggestedPricing(models) {
             ? "Output tokens are billed; only by_upstream_cost covers them."
             : chargesImagesApart(model)
               ? "Image tokens have their own price; only by_upstream_cost covers them."
-              : undefined,
+              : COST_PRICED[model.id],
     };
   }
   return result;
