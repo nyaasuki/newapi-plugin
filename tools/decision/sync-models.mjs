@@ -58,6 +58,8 @@ const RETIRED = {
   "nace-ai/drex-v2.0": "OpenRouter retires it on 2026-12-15",
   "nace-ai/drex-max": "OpenRouter retires it on 2026-12-19; use drex-max-v2",
   "nace-ai/drex-max-finance": "OpenRouter retires it on 2026-12-19",
+  "~perplexity/pplx-decider-flash-latest": "OpenRouter retires it on 2026-12-28; use pplx-decider-flash-latest:free",
+  "perplexity/pplx-decider-flash-v1.2": "OpenRouter retires it on 2026-12-28; use pplx-decider-flash-v1.3:free",
 };
 
 // Catalog price fields this script handles. Cached input is billed at the full

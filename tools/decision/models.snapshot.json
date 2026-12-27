@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-23",
+  "snapshot": "2026-12-27",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "endpoint": "/api/v1/decisions",
   "models": [
@@ -626,39 +626,6 @@
       "gateway_model": "nemotron-3.5-decision-8b"
     },
     {
-      "id": "nvidia/nemotron-3.5-decision-8b:free",
-      "name": "NVIDIA: Nemotron 3.5 Decision 8B (free)",
-      "canonical_slug": "nvidia/nemotron-3.5-decision-8b-20261208",
-      "context": 131072,
-      "prompt": "0",
-      "request": "0",
-      "webSearch": "0",
-      "completion": "0",
-      "imageToken": "0",
-      "input_modalities": [
-        "text"
-      ],
-      "expiration_date": null,
-      "gateway_model": "nemotron-3.5-decision-8b:free"
-    },
-    {
-      "id": "~perplexity/pplx-decider-flash-latest",
-      "name": "Perplexity: Decider Flash Latest",
-      "canonical_slug": "~perplexity/pplx-decider-flash-latest",
-      "context": 262144,
-      "prompt": "0.00000001",
-      "request": "0",
-      "webSearch": "0",
-      "completion": "0",
-      "imageToken": "0",
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "expiration_date": "2026-12-28",
-      "gateway_model": "pplx-decider-flash-latest"
-    },
-    {
       "id": "~perplexity/pplx-decider-flash-latest:free",
       "name": "Perplexity: Decider Flash Latest (free)",
       "canonical_slug": "~perplexity/pplx-decider-flash-latest",
@@ -674,23 +641,6 @@
       ],
       "expiration_date": null,
       "gateway_model": "pplx-decider-flash-latest:free"
-    },
-    {
-      "id": "perplexity/pplx-decider-flash-v1.2",
-      "name": "Perplexity: Decider Flash V1.2",
-      "canonical_slug": "perplexity/pplx-decider-flash-v1.2-20261016",
-      "context": 262144,
-      "prompt": "0.00000001",
-      "request": "0",
-      "webSearch": "0",
-      "completion": "0",
-      "imageToken": "0",
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "expiration_date": "2026-12-28",
-      "gateway_model": "pplx-decider-flash-v1.2"
     },
     {
       "id": "perplexity/pplx-decider-flash-v1.3:free",
@@ -963,6 +913,20 @@
       "endpoints": [
         "/api/alpha/extractions"
       ]
+    },
+    {
+      "id": "perplexity/pplx-decider-flash-v1.2",
+      "endpoints": [
+        "/api/v1/decisions"
+      ],
+      "retired": "OpenRouter retires it on 2026-12-28; use pplx-decider-flash-v1.3:free"
+    },
+    {
+      "id": "~perplexity/pplx-decider-flash-latest",
+      "endpoints": [
+        "/api/v1/decisions"
+      ],
+      "retired": "OpenRouter retires it on 2026-12-28; use pplx-decider-flash-latest:free"
     }
   ]
 }

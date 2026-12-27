@@ -249,10 +249,18 @@ async function testGatewayA(a, token, requests) {
     check("the retired d1.2-ultra (liquid/d1.2-ultra) is rejected with 400", reply.status === 400, reply.body);
     note("error body: " + reply.text);
   }
-  for (const retired of ["drex-v1.5", "drex-v2.0", "drex-max", "drex-max-finance"]) {
+  for (const id of [
+    "nace-ai/drex-v1.5",
+    "nace-ai/drex-v2.0",
+    "nace-ai/drex-max",
+    "nace-ai/drex-max-finance",
+    "~perplexity/pplx-decider-flash-latest",
+    "perplexity/pplx-decider-flash-v1.2",
+  ]) {
+    const retired = id.slice(id.indexOf("/") + 1);
     if (plugin.meta.models.includes(retired)) continue;
     reply = await a.decide(token, { model: retired, state: "hello", questions: { q: { type: "noul" } } });
-    check("the retired " + retired + " (nace-ai/" + retired + ") is rejected with 400", reply.status === 400, reply.body);
+    check("the retired " + retired + " (" + id + ") is rejected with 400", reply.status === 400, reply.body);
     note("error body: " + reply.text);
   }
   reply = await a.decide(token, { model: "openai/gpt-4o", state: "hello", questions: { q: { type: "noul" } } });

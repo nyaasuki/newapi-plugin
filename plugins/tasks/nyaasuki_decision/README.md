@@ -22,7 +22,7 @@ Answers typed questions about text, data or media with any decision model on Ope
 | `POST /nyaasuki_decision/v1/systemone` | The same, under the plugin key; only this plugin answers it. |
 
 In New API each model is named by its OpenRouter ID without the vendor prefix: clients call `d1.2`, and the gateway shows and bills `d1.2`, while OpenRouter receives `liquid/d1.2`. The reply's `model` field also says `d1.2`.
-The plugin serves 56 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-23:
+The plugin serves 53 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-27:
 
 | New API model | OpenRouter ID |
 | --- | --- |
@@ -57,14 +57,11 @@ The plugin serves 56 of the models that OpenRouter's catalog listed for the Deci
 | `reflex` | `morph/reflex` |
 | `drex-max-v2` | `nace-ai/drex-max-v2` |
 | `nemotron-3.5-decision-8b` | `nvidia/nemotron-3.5-decision-8b` |
-| `nemotron-3.5-decision-8b:free` | `nvidia/nemotron-3.5-decision-8b:free` |
 | `gpt-6-luna-decisions` | `openai/gpt-6-luna-decisions` |
 | `decisions-fast` | `parallel/decisions-fast` |
 | `guardian-decider-latest` | `~perplexity/guardian-decider-latest` |
-| `pplx-decider-flash-latest` | `~perplexity/pplx-decider-flash-latest` |
 | `pplx-decider-flash-latest:free` | `~perplexity/pplx-decider-flash-latest:free` |
 | `guardian-1-decider` | `perplexity/guardian-1-decider` |
-| `pplx-decider-flash-v1.2` | `perplexity/pplx-decider-flash-v1.2` |
 | `pplx-decider-flash-v1.3:free` | `perplexity/pplx-decider-flash-v1.3:free` |
 | `pplx-decider-latest` | `~perplexity/pplx-decider-latest` |
 | `pplx-decider-latest:free` | `~perplexity/pplx-decider-latest:free` |
@@ -83,7 +80,7 @@ The plugin serves 56 of the models that OpenRouter's catalog listed for the Deci
 | `solar-decide` | `upstage/solar-decide` |
 | `solar-decide-flash` | `upstage/solar-decide-flash` |
 
-`cloudflare/clairic` is in the catalog but serves only the Extractions API, so the plugin leaves it out. OpenRouter retired `liquid/d1.2-ultra` on 2026-12-11, and version 1.2.4 removed it; use `d1.3-ultra`. `nace-ai/drex-v1.5` and `nace-ai/drex-v2.0` are left out because OpenRouter retired them on 2026-12-15; version 1.2.5 still lists them. `nace-ai/drex-max` and `nace-ai/drex-max-finance` are left out because OpenRouter retired them on 2026-12-19; use `drex-max-v2` in place of `drex-max` (`drex-max-finance` has no successor). Version 1.2.9 still lists them. `togethercomputer/tev1-4b-experimental` left the catalog by 2026-12-23, and version 1.2.13 removed it; it has no successor. OpenRouter lists `~perplexity/pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-v1.2` as expiring on 2026-12-28.
+`cloudflare/clairic` is in the catalog but serves only the Extractions API, so the plugin leaves it out. OpenRouter retired `liquid/d1.2-ultra` on 2026-12-11, and version 1.2.4 removed it; use `d1.3-ultra`. `nace-ai/drex-v1.5` and `nace-ai/drex-v2.0` are left out because OpenRouter retired them on 2026-12-15; version 1.2.5 still lists them. `nace-ai/drex-max` and `nace-ai/drex-max-finance` are left out because OpenRouter retired them on 2026-12-19; use `drex-max-v2` in place of `drex-max` (`drex-max-finance` has no successor). Version 1.2.9 still lists them. `togethercomputer/tev1-4b-experimental` left the catalog by 2026-12-23, and version 1.2.13 removed it; it has no successor. `nvidia/nemotron-3.5-decision-8b:free` left the catalog by 2026-12-27, and version 1.2.14 removed it; the paid `nemotron-3.5-decision-8b` remains. `~perplexity/pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-v1.2` are left out because OpenRouter retires them on 2026-12-28; use `pplx-decider-flash-latest:free` and `pplx-decider-flash-v1.3:free`. Version 1.2.13 still lists all three.
 
 OpenRouter retired `liquid/d1` on 2026-11-20 and has since removed `liquid/d1.1` from the Decisions catalog. If you use `d1` or `d1.1`, replace it with `d1.2` in the channel model list and in client requests. If you use upstream price sync, import and apply the `d1.2` price.
 
@@ -106,7 +103,7 @@ When the request arrives, the gateway reserves quota for the model's full contex
 
 ### Price sync
 
-The prices of all 56 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
+The prices of all 53 models can come from New API's upstream price sync instead of being typed in. The repository publishes a price feed in the format of New API's `/api/ratio_config`, rebuilt from OpenRouter's catalog:
 
 ```text
 https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_decision.json
