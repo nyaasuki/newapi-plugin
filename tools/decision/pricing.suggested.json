@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-25",
+  "snapshot": "2026-12-27",
   "plugin": "nyaasuki_decision",
   "models": {
     "bison-1": {
@@ -44,7 +44,8 @@
         "per_request_usd": 0,
         "per_web_search_usd": 0,
         "output_per_million_usd": 0
-      }
+      },
+      "note": "Providers charge different input prices and the list price moves between them; by_upstream_cost follows the actual charge."
     },
     "clef-2": {
       "openrouter_id": "cloudflare/clef-2",
@@ -401,45 +402,12 @@
         "output_per_million_usd": 0
       }
     },
-    "nemotron-3.5-decision-8b:free": {
-      "openrouter_id": "nvidia/nemotron-3.5-decision-8b:free",
-      "by_input_tokens": "tier(\"base\", 0)",
-      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
-      "list_price": {
-        "input_per_million_usd": 0,
-        "per_request_usd": 0,
-        "per_web_search_usd": 0,
-        "output_per_million_usd": 0
-      }
-    },
-    "pplx-decider-flash-latest": {
-      "openrouter_id": "~perplexity/pplx-decider-flash-latest",
-      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.01 / 1000000)",
-      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
-      "list_price": {
-        "input_per_million_usd": 0.01,
-        "per_request_usd": 0,
-        "per_web_search_usd": 0,
-        "output_per_million_usd": 0
-      }
-    },
     "pplx-decider-flash-latest:free": {
       "openrouter_id": "~perplexity/pplx-decider-flash-latest:free",
       "by_input_tokens": "tier(\"base\", 0)",
       "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
       "list_price": {
         "input_per_million_usd": 0,
-        "per_request_usd": 0,
-        "per_web_search_usd": 0,
-        "output_per_million_usd": 0
-      }
-    },
-    "pplx-decider-flash-v1.2": {
-      "openrouter_id": "perplexity/pplx-decider-flash-v1.2",
-      "by_input_tokens": "tier(\"base\", u(\"input_tokens\") * 0.01 / 1000000)",
-      "by_upstream_cost": "tier(\"base\", u(\"upstream_cost\"))",
-      "list_price": {
-        "input_per_million_usd": 0.01,
         "per_request_usd": 0,
         "per_web_search_usd": 0,
         "output_per_million_usd": 0
