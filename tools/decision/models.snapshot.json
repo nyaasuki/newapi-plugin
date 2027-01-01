@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-27",
+  "snapshot": "2027-01-01",
   "source": "https://openrouter.ai/api/v1/models?output_modalities=decisions",
   "endpoint": "/api/v1/decisions",
   "models": [
@@ -59,7 +59,7 @@
       "name": "Cloudflare: Clef",
       "canonical_slug": "cloudflare/clef",
       "context": 65537,
-      "prompt": "0.00000024",
+      "prompt": "0.000000192",
       "request": "0",
       "webSearch": "0",
       "completion": "0",
@@ -481,7 +481,7 @@
       "name": "TypeSafe: Jev 1.16",
       "canonical_slug": "typesafe/jev-1.16-20261216",
       "context": 262144,
-      "prompt": "0.000000021",
+      "prompt": "0.000000042",
       "request": "0",
       "webSearch": "0",
       "completion": "0",
@@ -498,7 +498,7 @@
       "name": "TypeSafe: Jev Latest",
       "canonical_slug": "~typesafe/jev-latest",
       "context": 262144,
-      "prompt": "0.000000021",
+      "prompt": "0.000000042",
       "request": "0",
       "webSearch": "0",
       "completion": "0",
@@ -639,7 +639,7 @@
         "text",
         "image"
       ],
-      "expiration_date": null,
+      "expiration_date": "2027-01-08",
       "gateway_model": "pplx-decider-flash-latest:free"
     },
     {
@@ -656,7 +656,7 @@
         "text",
         "image"
       ],
-      "expiration_date": null,
+      "expiration_date": "2027-01-08",
       "gateway_model": "pplx-decider-flash-v1.3:free"
     },
     {
@@ -690,7 +690,7 @@
         "text",
         "image"
       ],
-      "expiration_date": null,
+      "expiration_date": "2027-01-08",
       "gateway_model": "pplx-decider-latest:free"
     },
     {
@@ -724,7 +724,7 @@
         "text",
         "image"
       ],
-      "expiration_date": null,
+      "expiration_date": "2027-01-08",
       "gateway_model": "pplx-decider-v1.3:free"
     },
     {
@@ -744,20 +744,26 @@
       "gateway_model": "prism"
     },
     {
-      "id": "langchain/raven-1:free",
-      "name": "LangChain: raven-1 (free)",
+      "id": "langchain/raven-1",
+      "name": "LangChain: raven-1",
       "canonical_slug": "langchain/raven-1-20261208",
       "context": 5000000,
-      "prompt": "0",
-      "request": "0",
+      "prompt": "0.000000001875",
+      "request": "0.00075",
       "webSearch": "0",
       "completion": "0",
       "imageToken": "0",
+      "overrides": [
+        {
+          "min_unit_index": 200000,
+          "prompt": "0.000000000375"
+        }
+      ],
       "input_modalities": [
         "text"
       ],
       "expiration_date": null,
-      "gateway_model": "raven-1:free"
+      "gateway_model": "raven-1"
     },
     {
       "id": "morph/reflex",
@@ -913,20 +919,6 @@
       "endpoints": [
         "/api/alpha/extractions"
       ]
-    },
-    {
-      "id": "perplexity/pplx-decider-flash-v1.2",
-      "endpoints": [
-        "/api/v1/decisions"
-      ],
-      "retired": "OpenRouter retires it on 2026-12-28; use pplx-decider-flash-v1.3:free"
-    },
-    {
-      "id": "~perplexity/pplx-decider-flash-latest",
-      "endpoints": [
-        "/api/v1/decisions"
-      ],
-      "retired": "OpenRouter retires it on 2026-12-28; use pplx-decider-flash-latest:free"
     }
   ]
 }

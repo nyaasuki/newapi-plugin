@@ -65,7 +65,7 @@ const RETIRED = {
 // Catalog price fields this script handles. Cached input is billed at the full
 // input price by the feed. Any other nonzero field gets a warning, because the
 // feed may then charge less than OpenRouter does.
-const KNOWN_PRICES = ["prompt", "completion", "request", "web_search", "image_token", "input_cache_read"];
+const KNOWN_PRICES = ["prompt", "completion", "request", "web_search", "image_token", "input_cache_read", "overrides"];
 
 function parseArgs(argv) {
   const args = { check: false, pricing: false, plugin: null, from: DEFAULT_SOURCE, date: new Date().toISOString().slice(0, 10) };
@@ -176,6 +176,8 @@ function selectModels(entries) {
       webSearch: price(pricing.web_search, "web_search", entry.id),
       completion: price(pricing.completion, "completion", entry.id),
       imageToken: price(pricing.image_token, "image_token", entry.id),
+      // Conditional prices, such as a lower price past a token count.
+      overrides: Array.isArray(pricing.overrides) && pricing.overrides.length > 0 ? pricing.overrides : undefined,
       input_modalities: (entry.architecture && entry.architecture.input_modalities) || [],
       expiration_date: entry.expiration_date || null,
     });
@@ -276,10 +278,10 @@ const COST_PRICED = {
 };
 
 // Whether OpenRouter charges the model for something the input token price
-// does not cover: web searches, output tokens, or image tokens at a price of
-// their own.
+// does not cover: web searches, output tokens, image tokens at a price of
+// their own, or prices that depend on the request.
 function chargesBeyondInput(model) {
-  return Number(model.webSearch) > 0 || Number(model.completion) > 0 || chargesImagesApart(model);
+  return Number(model.webSearch) > 0 || Number(model.completion) > 0 || chargesImagesApart(model) || Boolean(model.overrides);
 }
 
 function chargesImagesApart(model) {
@@ -288,9 +290,9 @@ function chargesImagesApart(model) {
 
 // The feed prices a model at OpenRouter's list price per input token, plus its
 // per-request fee. A model that also charges per web search, per output token,
-// or a different price per image token is priced at the cost OpenRouter
-// reports, since only that includes those charges. So are the models in
-// COST_PRICED.
+// a different price per image token, or conditional prices (overrides) is
+// priced at the cost OpenRouter reports, since only that includes those
+// charges. So are the models in COST_PRICED.
 function feedExpression(model) {
   return chargesBeyondInput(model) || COST_PRICED[model.id] ? COST_EXPRESSION : tokenExpression(model);
 }
@@ -308,6 +310,7 @@ function suggestedPricing(models) {
         per_web_search_usd: Number(model.webSearch),
         output_per_million_usd: Number(perMillion(model.completion || 0)),
         image_input_per_million_usd: chargesImagesApart(model) ? Number(perMillion(model.imageToken)) : undefined,
+        overrides: model.overrides,
       },
       note:
         Number(model.webSearch) > 0
@@ -316,7 +319,9 @@ function suggestedPricing(models) {
             ? "Output tokens are billed; only by_upstream_cost covers them."
             : chargesImagesApart(model)
               ? "Image tokens have their own price; only by_upstream_cost covers them."
-              : COST_PRICED[model.id],
+              : model.overrides
+                ? "The price changes with the request (see overrides); only by_upstream_cost follows it."
+                : COST_PRICED[model.id],
     };
   }
   return result;

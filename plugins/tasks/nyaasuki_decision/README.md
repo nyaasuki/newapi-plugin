@@ -22,7 +22,7 @@ Answers typed questions about text, data or media with any decision model on Ope
 | `POST /nyaasuki_decision/v1/systemone` | The same, under the plugin key; only this plugin answers it. |
 
 In New API each model is named by its OpenRouter ID without the vendor prefix: clients call `d1.2`, and the gateway shows and bills `d1.2`, while OpenRouter receives `liquid/d1.2`. The reply's `model` field also says `d1.2`.
-The plugin serves 53 of the models that OpenRouter's catalog listed for the Decisions API on 2026-12-27:
+The plugin serves 53 of the models that OpenRouter's catalog listed for the Decisions API on 2027-01-01:
 
 | New API model | OpenRouter ID |
 | --- | --- |
@@ -43,7 +43,7 @@ The plugin serves 53 of the models that OpenRouter's catalog listed for the Deci
 | `heygen-decision-1` | `heygen/heygen-decision-1` |
 | `heygen-decision-1-turbo` | `heygen/heygen-decision-1-turbo` |
 | `kev-4b` | `jaredpalmer/kev-4b` |
-| `raven-1:free` | `langchain/raven-1:free` |
+| `raven-1` | `langchain/raven-1` |
 | `sage2` | `levanto/sage2` |
 | `d1-latest` | `~liquid/d1-latest` |
 | `d1-ultra` | `liquid/d1-ultra` |
@@ -80,7 +80,7 @@ The plugin serves 53 of the models that OpenRouter's catalog listed for the Deci
 | `solar-decide` | `upstage/solar-decide` |
 | `solar-decide-flash` | `upstage/solar-decide-flash` |
 
-`cloudflare/clairic` is in the catalog but serves only the Extractions API, so the plugin leaves it out. OpenRouter retired `liquid/d1.2-ultra` on 2026-12-11, and version 1.2.4 removed it; use `d1.3-ultra`. `nace-ai/drex-v1.5` and `nace-ai/drex-v2.0` are left out because OpenRouter retired them on 2026-12-15; version 1.2.5 still lists them. `nace-ai/drex-max` and `nace-ai/drex-max-finance` are left out because OpenRouter retired them on 2026-12-19; use `drex-max-v2` in place of `drex-max` (`drex-max-finance` has no successor). Version 1.2.9 still lists them. `togethercomputer/tev1-4b-experimental` left the catalog by 2026-12-23, and version 1.2.13 removed it; it has no successor. `nvidia/nemotron-3.5-decision-8b:free` left the catalog by 2026-12-27, and version 1.2.14 removed it; the paid `nemotron-3.5-decision-8b` remains. `~perplexity/pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-v1.2` are left out because OpenRouter retires them on 2026-12-28; use `pplx-decider-flash-latest:free` and `pplx-decider-flash-v1.3:free`. Version 1.2.13 still lists all three.
+`cloudflare/clairic` is in the catalog but serves only the Extractions API, so the plugin leaves it out. OpenRouter retired `liquid/d1.2-ultra` on 2026-12-11, and version 1.2.4 removed it; use `d1.3-ultra`. `nace-ai/drex-v1.5` and `nace-ai/drex-v2.0` are left out because OpenRouter retired them on 2026-12-15; version 1.2.5 still lists them. `nace-ai/drex-max` and `nace-ai/drex-max-finance` are left out because OpenRouter retired them on 2026-12-19; use `drex-max-v2` in place of `drex-max` (`drex-max-finance` has no successor). Version 1.2.9 still lists them. `togethercomputer/tev1-4b-experimental` left the catalog by 2026-12-23, and version 1.2.13 removed it; it has no successor. `nvidia/nemotron-3.5-decision-8b:free` left the catalog by 2026-12-27, and version 1.2.14 removed it; the paid `nemotron-3.5-decision-8b` remains. `~perplexity/pplx-decider-flash-latest` and `perplexity/pplx-decider-flash-v1.2` are left out because OpenRouter retires them on 2026-12-28; use `pplx-decider-flash-latest:free` and `pplx-decider-flash-v1.3:free`. Version 1.2.13 still lists all three. `langchain/raven-1:free` left the catalog by 2027-01-01, and version 1.2.15 replaces it with the paid `raven-1`. OpenRouter lists `~perplexity/pplx-decider-latest:free`, `perplexity/pplx-decider-v1.3:free`, `~perplexity/pplx-decider-flash-latest:free` and `perplexity/pplx-decider-flash-v1.3:free` as expiring on 2027-01-08.
 
 OpenRouter retired `liquid/d1` on 2026-11-20 and has since removed `liquid/d1.1` from the Decisions catalog. If you use `d1` or `d1.1`, replace it with `d1.2` in the channel model list and in client requests. If you use upstream price sync, import and apply the `d1.2` price.
 
@@ -98,7 +98,7 @@ Each model has two price fields: "Input token unit price" and "Price per USD of 
 - Billing by input tokens repeats OpenRouter's list price. For `d1.2` at 0.02 USD per million input tokens the expression is `tier("base", u("input_tokens") * 0.02 / 1000000)`. `decisions-fast` charges 0.001 USD per request: `tier("base", 0.001)`. Free models use `tier("base", 0)`.
 - Billing by OpenRouter cost charges what OpenRouter reports in `usage.cost`, which includes per-request, web search, output token and image token fees: `tier("base", u("upstream_cost"))`. Multiply it for a markup, for example `tier("base", u("upstream_cost") * 1.2)`. On a BYOK OpenRouter key, `usage.cost` holds only OpenRouter's fee.
 
-`gemini-decision-1`, `gemini-decision-2` and `gemini-decision-latest` charge web searches separately, `sage2` charges for output tokens, and `subq-snap-1.3` charges image tokens at twice its text price, so bill them by OpenRouter cost. Do the same for `clef`: its providers charge different input prices, and the list price moves between them.
+`gemini-decision-1`, `gemini-decision-2` and `gemini-decision-latest` charge web searches separately, `sage2` charges for output tokens, and `subq-snap-1.3` charges image tokens at twice its text price, so bill them by OpenRouter cost. Do the same for `raven-1`, which charges 0.00075 USD per request plus a token price that drops after the first 200,000 input tokens, and for `clef`: its providers charge different input prices, and the list price moves between them.
 When the request arrives, the gateway reserves quota for the model's full context at list price. When OpenRouter answers, the gateway settles the charge on the usage OpenRouter reports.
 
 ### Price sync
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_d
 2. Set the channel's endpoint to custom and enter the feed address above.
 3. Fetch, select the models to take, and apply.
 
-The feed bills each model by input tokens at OpenRouter's list price, plus the per-request fee where there is one. The Gemini Decision models, `sage2` and `subq-snap-1.3` are billed at the OpenRouter cost, because only that includes their web searches, output tokens and image tokens. So is `clef`, whose price depends on the provider that serves the request. On a BYOK OpenRouter key, set input token prices for these models yourself, because the reported cost then holds only OpenRouter's fee. Free models cost nothing. The prices are taken as they are; to add a markup, edit them after syncing.
+The feed bills each model by input tokens at OpenRouter's list price, plus the per-request fee where there is one. The Gemini Decision models, `sage2` and `subq-snap-1.3` are billed at the OpenRouter cost, because only that includes their web searches, output tokens and image tokens. So are `raven-1`, whose token price drops after the first 200,000 input tokens, and `clef`, whose price depends on the provider that serves the request. On a BYOK OpenRouter key, set input token prices for these models yourself, because the reported cost then holds only OpenRouter's fee. Free models cost nothing. The prices are taken as they are; to add a markup, edit them after syncing.
 The feed is rebuilt from OpenRouter's catalog every day, so syncing again picks up OpenRouter's price changes. A model that has left OpenRouter's catalog keeps its last price in the feed while it remains on the plugin's whitelist.
 A gateway that reaches this one through a New API (60) channel can sync from it with the `pricing` endpoint.
 

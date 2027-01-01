@@ -21,7 +21,7 @@ locale: zh-CN
 | `POST /nyaasuki_decision/v1/systemone` | 同上，带插件 key 前缀，只会由本插件处理。 |
 
 在 New API 里，每个模型的名称是去掉厂商前缀的 OpenRouter ID：客户端调用 `d1.2`，网关里显示和计费的也是 `d1.2`，发给 OpenRouter 的是 `liquid/d1.2`。响应里的 `model` 字段同样是 `d1.2`。
-插件支持 OpenRouter 目录在 2026-12-27 列出的、可通过 Decisions API 调用的模型中的 53 个：
+插件支持 OpenRouter 目录在 2027-01-01 列出的、可通过 Decisions API 调用的模型中的 53 个：
 
 | New API 模型 | OpenRouter ID |
 | --- | --- |
@@ -42,7 +42,7 @@ locale: zh-CN
 | `heygen-decision-1` | `heygen/heygen-decision-1` |
 | `heygen-decision-1-turbo` | `heygen/heygen-decision-1-turbo` |
 | `kev-4b` | `jaredpalmer/kev-4b` |
-| `raven-1:free` | `langchain/raven-1:free` |
+| `raven-1` | `langchain/raven-1` |
 | `sage2` | `levanto/sage2` |
 | `d1-latest` | `~liquid/d1-latest` |
 | `d1-ultra` | `liquid/d1-ultra` |
@@ -79,7 +79,7 @@ locale: zh-CN
 | `solar-decide` | `upstage/solar-decide` |
 | `solar-decide-flash` | `upstage/solar-decide-flash` |
 
-目录里的 `cloudflare/clairic` 只支持 Extractions API，插件不收录。`liquid/d1.2-ultra` 已于 2026-12-11 被 OpenRouter 下架，1.2.4 版起移除，请改用 `d1.3-ultra`。`nace-ai/drex-v1.5` 和 `nace-ai/drex-v2.0` 已于 2026-12-15 被 OpenRouter 下架，插件已提前移除（1.2.5 版仍包含）。`nace-ai/drex-max` 和 `nace-ai/drex-max-finance` 已于 2026-12-19 被 OpenRouter 下架，插件已提前移除（1.2.9 版仍包含）；`drex-max` 请改用 `drex-max-v2`，`drex-max-finance` 没有后继型号。`togethercomputer/tev1-4b-experimental` 截至 2026-12-23 已退出目录，1.2.13 版起移除，没有后继型号。`nvidia/nemotron-3.5-decision-8b:free` 截至 2026-12-27 已退出目录，1.2.14 版起移除，付费的 `nemotron-3.5-decision-8b` 仍可使用。`~perplexity/pplx-decider-flash-latest` 和 `perplexity/pplx-decider-flash-v1.2` 将于 2026-12-28 被 OpenRouter 下架，插件已提前移除，请改用 `pplx-decider-flash-latest:free` 和 `pplx-decider-flash-v1.3:free`。1.2.13 版仍包含这三个模型。
+目录里的 `cloudflare/clairic` 只支持 Extractions API，插件不收录。`liquid/d1.2-ultra` 已于 2026-12-11 被 OpenRouter 下架，1.2.4 版起移除，请改用 `d1.3-ultra`。`nace-ai/drex-v1.5` 和 `nace-ai/drex-v2.0` 已于 2026-12-15 被 OpenRouter 下架，插件已提前移除（1.2.5 版仍包含）。`nace-ai/drex-max` 和 `nace-ai/drex-max-finance` 已于 2026-12-19 被 OpenRouter 下架，插件已提前移除（1.2.9 版仍包含）；`drex-max` 请改用 `drex-max-v2`，`drex-max-finance` 没有后继型号。`togethercomputer/tev1-4b-experimental` 截至 2026-12-23 已退出目录，1.2.13 版起移除，没有后继型号。`nvidia/nemotron-3.5-decision-8b:free` 截至 2026-12-27 已退出目录，1.2.14 版起移除，付费的 `nemotron-3.5-decision-8b` 仍可使用。`~perplexity/pplx-decider-flash-latest` 和 `perplexity/pplx-decider-flash-v1.2` 将于 2026-12-28 被 OpenRouter 下架，插件已提前移除，请改用 `pplx-decider-flash-latest:free` 和 `pplx-decider-flash-v1.3:free`。1.2.13 版仍包含这三个模型。`langchain/raven-1:free` 截至 2027-01-01 已退出目录，1.2.15 版起由收费的 `raven-1` 取代。OpenRouter 标注 `~perplexity/pplx-decider-latest:free`、`perplexity/pplx-decider-v1.3:free`、`~perplexity/pplx-decider-flash-latest:free` 和 `perplexity/pplx-decider-flash-v1.3:free` 将于 2027-01-08 下架。
 
 OpenRouter 已于 2026-11-20 下架 `liquid/d1`，随后将 `liquid/d1.1` 移出 Decisions 目录。使用 `d1` 或 `d1.1` 的站点，请将渠道模型列表和客户端请求中的模型改为 `d1.2`。使用上游价格同步的站点请导入并应用 `d1.2` 的价格。
 
@@ -97,7 +97,7 @@ TypeSafe 插件也提供 `POST /v1/systemone`。两个插件都安装时，每�
 - 按输入 token 计费，与 OpenRouter 标价一致。`d1.2` 每百万输入 token 0.02 美元，表达式为 `tier("base", u("input_tokens") * 0.02 / 1000000)`。`decisions-fast` 按次收费 0.001 美元：`tier("base", 0.001)`。免费模型用 `tier("base", 0)`。
 - 按 OpenRouter 费用计费，收取 OpenRouter 在 `usage.cost` 里报告的金额，包含按次费用、联网搜索费用、输出 token 费用和图片 token 费用：`tier("base", u("upstream_cost"))`。需要加价时乘以倍率，例如 `tier("base", u("upstream_cost") * 1.2)`。使用 BYOK 的 OpenRouter Key 时，`usage.cost` 只包含 OpenRouter 的服务费。
 
-`gemini-decision-1`、`gemini-decision-2` 和 `gemini-decision-latest` 的联网搜索单独收费，`sage2` 按输出 token 收费，`subq-snap-1.3` 的图片 token 单价是文字的两倍，建议按 OpenRouter 费用计费。`clef` 也建议这样计费：各供应商的输入价不同，目录标价会在它们之间变动。
+`gemini-decision-1`、`gemini-decision-2` 和 `gemini-decision-latest` 的联网搜索单独收费，`sage2` 按输出 token 收费，`subq-snap-1.3` 的图片 token 单价是文字的两倍，建议按 OpenRouter 费用计费。`raven-1` 每次请求收 0.00075 美元，另按输入 token 收费，超过 200,000 token 的部分单价更低，也建议这样计费。`clef` 同样建议这样计费：各供应商的输入价不同，目录标价会在它们之间变动。
 请求到达时，网关按该模型的完整上下文和标价预扣额度。OpenRouter 返回结果后，按它报告的用量结算。
 
 ### 价格同步
@@ -112,7 +112,7 @@ https://raw.githubusercontent.com/nyaasuki/newapi-plugin/main/pricing/nyaasuki_d
 2. 把该渠道的接口设为 custom，填入上面的价格源地址。
 3. 获取价格，勾选要采用的模型，然后应用。
 
-价格源按 OpenRouter 标价对输入 token 计费，有按次费用的模型再加上按次费用。Gemini Decision 系列、`sage2` 和 `subq-snap-1.3` 按 OpenRouter 实际费用计费，因为只有这样才包含联网搜索、输出 token 和图片 token 费用。`clef` 的价格取决于处理请求的供应商，因此也按实际费用计费。使用 BYOK 的 OpenRouter Key 时，请自行为这些模型设置输入 token 单价，因为此时返回的费用只包含 OpenRouter 的服务费。免费模型不收费。同步时价格原样导入，需要加价的话，同步后再修改。
+价格源按 OpenRouter 标价对输入 token 计费，有按次费用的模型再加上按次费用。Gemini Decision 系列、`sage2` 和 `subq-snap-1.3` 按 OpenRouter 实际费用计费，因为只有这样才包含联网搜索、输出 token 和图片 token 费用。`raven-1` 超过 200,000 token 的部分单价更低，`clef` 的价格取决于处理请求的供应商，因此也按实际费用计费。使用 BYOK 的 OpenRouter Key 时，请自行为这些模型设置输入 token 单价，因为此时返回的费用只包含 OpenRouter 的服务费。免费模型不收费。同步时价格原样导入，需要加价的话，同步后再修改。
 价格源每天按 OpenRouter 目录自动更新，再同步一次就能拿到 OpenRouter 的最新价格。仍在插件白名单中的下架模型会在价格源里保留最后一次的价格。
 通过 New API (60) 渠道接入本站的下游网关，可以用 `pricing` 接口从本站同步价格。
 
